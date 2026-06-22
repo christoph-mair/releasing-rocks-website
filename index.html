@@ -1,0 +1,880 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Releasing Rocks – KI wirksam machen. Messbar.</title>
+  <meta name="description" content="Ich helfe Business Unit-, Abteilungs- und Teamleitern im produzierenden Mittelstand und in der Finanzdienstleistung, aus verstreuter KI-Nutzung einen wirksamen KI-Betrieb zu machen. Mit messbaren Ergebnissen ab Woche 1.">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lexend+Deca:wght@400;600;700;800&family=Kumbh+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'primary':   '#00373c',
+            'accent':    '#00ffa1',
+            'lightbg':   '#f8f9fa',
+            'graymid':   '#939393',
+            'tealmid':   '#4c7377',
+          },
+          fontFamily: {
+            'headline': ['Lexend Deca', 'sans-serif'],
+            'body':     ['Kumbh Sans', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Kumbh Sans', sans-serif; color: #00373c; }
+    h1, h2, h3, h4, h5 { font-family: 'Lexend Deca', sans-serif; }
+
+    .fade-in {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .stagger-1 { transition-delay: 0.1s; }
+    .stagger-2 { transition-delay: 0.2s; }
+    .stagger-3 { transition-delay: 0.3s; }
+    section[id] { scroll-margin-top: 80px; }
+  </style>
+</head>
+<body class="bg-white antialiased">
+
+  <!-- ===== NAVIGATION ===== -->
+  <nav class="fixed top-0 left-0 right-0 z-50 bg-white shadow-sm">
+    <div class="max-w-6xl mx-auto px-6 py-3 flex items-center justify-between">
+
+      <!-- Logo -->
+      <a href="#hero" class="flex items-center group">
+        <img src="Logo-RR/RR-logo-2025.webp" alt="Releasing Rocks Logo" class="h-12 w-auto flex-shrink-0">
+      </a>
+
+      <!-- Desktop Navigation -->
+      <div id="desktop-nav" class="hidden md:flex items-center gap-8">
+        <a href="#leistungen" class="text-[#00373c]/80 hover:text-[#00373c] transition-colors font-body text-xs font-semibold tracking-widest uppercase" style="font-variant: small-caps;">Leistungen</a>
+        <a href="#ueber-mich" class="text-[#00373c]/80 hover:text-[#00373c] transition-colors font-body text-xs font-semibold tracking-widest uppercase" style="font-variant: small-caps;">Über mich</a>
+        <a href="#fallstudien" class="text-[#00373c]/80 hover:text-[#00373c] transition-colors font-body text-xs font-semibold tracking-widest uppercase" style="font-variant: small-caps;">Fallstudien</a>
+        <a href="#kontakt" class="text-[#00373c]/80 hover:text-[#00373c] transition-colors font-body text-xs font-semibold tracking-widest uppercase" style="font-variant: small-caps;">Kontakt</a>
+        <a href="https://calendly.com/christoph-mair/produktivmeeting" target="_blank" rel="noopener"
+           class="bg-[#00ffa1] text-[#00373c] font-headline font-bold rounded-full px-5 py-2 text-sm hover:bg-[#00e691] transition-colors">
+          Gespräch buchen
+        </a>
+      </div>
+
+      <!-- Mobile Burger -->
+      <button id="burger" class="md:hidden text-[#00373c] p-1" aria-label="Menü öffnen">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path id="burger-icon" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-100 px-6 py-5 flex flex-col gap-5">
+      <a href="#leistungen"  class="text-[#00373c]/80 hover:text-[#00373c] font-body text-xs font-semibold tracking-widest uppercase" style="font-variant: small-caps;">Leistungen</a>
+      <a href="#ueber-mich"  class="text-[#00373c]/80 hover:text-[#00373c] font-body text-xs font-semibold tracking-widest uppercase" style="font-variant: small-caps;">Über mich</a>
+      <a href="#fallstudien" class="text-[#00373c]/80 hover:text-[#00373c] font-body text-xs font-semibold tracking-widest uppercase" style="font-variant: small-caps;">Fallstudien</a>
+      <a href="#kontakt"     class="text-[#00373c]/80 hover:text-[#00373c] font-body text-xs font-semibold tracking-widest uppercase" style="font-variant: small-caps;">Kontakt</a>
+      <a href="https://calendly.com/christoph-mair/produktivmeeting" target="_blank" rel="noopener"
+         class="inline-block w-fit bg-[#00ffa1] text-[#00373c] font-headline font-bold rounded-full px-6 py-3 text-sm hover:bg-[#00e691] transition-colors">
+        Gespräch buchen
+      </a>
+    </div>
+  </nav>
+
+  <!-- ===== HERO ===== -->
+  <section id="hero" class="relative" style="background-image: url('Fotos-Christoph/Mair___2024_07_24__173.webp'); background-size: cover; background-position: top center;">
+    <div class="absolute inset-0 z-0" style="background-color: rgba(0,55,60,0.78);"></div>
+    <div class="relative z-[1] max-w-6xl mx-auto px-6 pt-32 pb-24 md:pt-44 md:pb-36">
+      <div class="max-w-3xl">
+        <h1 class="font-headline font-bold text-4xl md:text-5xl lg:text-6xl text-white leading-[1.1] mb-8">
+          KI ist da.<br>
+          Ihre Wirkung bleibt zufällig.<br>
+          Ich mache sie messbar.
+        </h1>
+        <p class="font-body text-lg md:text-xl text-white/65 leading-relaxed mb-10 max-w-2xl">
+          Ich helfe Business Unit-Leitern und Führungskräften im Mittelstand, aus verstreuter KI-Nutzung einen wirksamen KI-Betrieb zu machen. Mit messbaren Ergebnissen ab Woche 1.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4">
+          <a href="https://calendly.com/christoph-mair/produktivmeeting" target="_blank" rel="noopener"
+             class="inline-block bg-[#00ffa1] text-[#00373c] font-headline font-bold rounded-full px-8 py-4 text-base hover:bg-[#00e691] transition-colors text-center">
+            Gespräch buchen
+          </a>
+          <a href="mailto:christoph.mair@releasing.rocks"
+             class="inline-block border border-white/25 text-white font-body rounded-full px-8 py-4 text-base hover:border-[#00ffa1] hover:text-[#00ffa1] transition-colors text-center">
+            Schreib mir direkt
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PROBLEM (Nicht / Sondern) ===== -->
+  <section id="problem" class="bg-[#f8f9fa] py-20 md:py-28">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="max-w-3xl mx-auto space-y-5">
+
+        <!-- Paar 1 -->
+        <div class="grid md:grid-cols-2 gap-4 fade-in">
+          <div class="bg-white rounded-xl p-6 shadow-sm border border-gray-100">
+            <span class="text-[#939393] text-[10px] font-headline font-bold uppercase tracking-widest mb-3 block">Nicht</span>
+            <p class="font-body text-[#00373c] leading-relaxed">KI-Tools einführen und hoffen, dass sie genutzt werden,</p>
+          </div>
+          <div class="bg-[#00373c] rounded-xl p-6">
+            <span class="text-[#00ffa1] text-[10px] font-headline font-bold uppercase tracking-widest mb-3 block">Sondern</span>
+            <p class="font-body text-white leading-relaxed">eine gemeinsame Arbeitsweise aufbauen, die KI dauerhaft verankert.</p>
+          </div>
+        </div>
+
+        <!-- Paar 2 -->
+        <div class="grid md:grid-cols-2 gap-4 fade-in stagger-1">
+          <div class="bg-white rounded-xl p-6 shadow-sm border border-gray-100">
+            <span class="text-[#939393] text-[10px] font-headline font-bold uppercase tracking-widest mb-3 block">Nicht</span>
+            <p class="font-body text-[#00373c] leading-relaxed">Strategie-Papiere schreiben und dann verschwinden,</p>
+          </div>
+          <div class="bg-[#00373c] rounded-xl p-6">
+            <span class="text-[#00ffa1] text-[10px] font-headline font-bold uppercase tracking-widest mb-3 block">Sondern</span>
+            <p class="font-body text-white leading-relaxed">begleiten, bis die Wirkung messbar ist.</p>
+          </div>
+        </div>
+
+        <!-- Paar 3 -->
+        <div class="grid md:grid-cols-2 gap-4 fade-in stagger-2">
+          <div class="bg-white rounded-xl p-6 shadow-sm border border-gray-100">
+            <span class="text-[#939393] text-[10px] font-headline font-bold uppercase tracking-widest mb-3 block">Nicht</span>
+            <p class="font-body text-[#00373c] leading-relaxed">jeden Use Case angehen,</p>
+          </div>
+          <div class="bg-[#00373c] rounded-xl p-6">
+            <span class="text-[#00ffa1] text-[10px] font-headline font-bold uppercase tracking-widest mb-3 block">Sondern</span>
+            <p class="font-body text-white leading-relaxed">die richtigen priorisieren und Quick Wins zuerst.</p>
+          </div>
+        </div>
+
+        <!-- Paar 4 -->
+        <div class="grid md:grid-cols-2 gap-4 fade-in stagger-3">
+          <div class="bg-white rounded-xl p-6 shadow-sm border border-gray-100">
+            <span class="text-[#939393] text-[10px] font-headline font-bold uppercase tracking-widest mb-3 block">Nicht</span>
+            <p class="font-body text-[#00373c] leading-relaxed">mit KI reparieren, was ein Prozess-Problem ist,</p>
+          </div>
+          <div class="bg-[#00373c] rounded-xl p-6">
+            <span class="text-[#00ffa1] text-[10px] font-headline font-bold uppercase tracking-widest mb-3 block">Sondern</span>
+            <p class="font-body text-white leading-relaxed">ehrlich sagen, wann KI nicht die Antwort ist.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== KUNDENSTIMME (Startseite) ===== -->
+  <section class="bg-white py-14 border-b border-gray-100">
+    <div class="max-w-6xl mx-auto px-6">
+      <blockquote class="max-w-2xl mx-auto text-center fade-in">
+        <p class="font-body text-xl text-[#00373c] leading-relaxed mb-5 italic">
+          "Voller Erfolg beim KI-Workshop für unsere Exklusivpartner!"
+        </p>
+        <footer class="font-body text-[#939393] text-sm">
+          <strong class="font-headline font-bold text-[#00373c]">Thomas Stoll</strong><br>
+          Leiter Vertriebsdigitalisierung, Versicherungsunternehmen
+        </footer>
+      </blockquote>
+    </div>
+  </section>
+
+  <!-- ===== ZIELGRUPPEN ===== -->
+  <section id="zielgruppen" class="bg-[#00373c] py-20 md:py-28">
+    <div class="max-w-6xl mx-auto px-6">
+      <h2 class="font-headline font-bold text-3xl md:text-4xl text-white mb-8 fade-in">Für wen ich arbeite</h2>
+
+      <!-- Persona-Karte -->
+      <div class="border-l-4 border-[#00ffa1] bg-white/10 rounded-r-xl px-8 py-6 mb-12 max-w-3xl fade-in">
+        <p class="font-body text-white text-lg leading-relaxed">
+          Sie führen eine Business Unit oder Abteilung im produzierenden Mittelstand oder bei einem Finanzdienstleister? Ihre Leute nutzen KI, aber die Wirkung bleibt zufällig, und der echte Hebel fehlt noch?
+          <span class="text-[#00ffa1] font-semibold"> Genau das ändere ich.</span>
+        </p>
+      </div>
+
+      <!-- Bereiche -->
+      <p class="font-body text-white/60 text-sm font-semibold uppercase tracking-widest mb-6 fade-in">Besonders in diesen Bereichen:</p>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+
+        <div class="bg-[#f8f9fa] rounded-xl p-8 fade-in stagger-1">
+          <h3 class="font-headline font-bold text-xl text-[#00373c] mb-4">Produktmanagement und R&amp;D</h3>
+          <p class="font-body text-[#4c7377] leading-relaxed">
+            Marktanalysen, Wettbewerbsrecherchen, Produktdokumentation: Aufgaben, die Tage dauern und mit KI in Stunden erledigt sind. Die richtigen Use Cases finden, umsetzen und den Hebel systematisch vergrößern: das ist mein Job.
+          </p>
+        </div>
+
+        <div class="bg-[#f8f9fa] rounded-xl p-8 fade-in stagger-2">
+          <h3 class="font-headline font-bold text-xl text-[#00373c] mb-4">Marketing und Vertrieb</h3>
+          <p class="font-body text-[#4c7377] leading-relaxed">
+            Texte, Recherchen, Kundenkommunikation: KI-Potenzial ist hoch, aber nur wenn die Arbeitsweise dahinter stimmt. Genau das baue ich auf.
+          </p>
+        </div>
+
+        <div class="bg-[#f8f9fa] rounded-xl p-8 fade-in stagger-3">
+          <h3 class="font-headline font-bold text-xl text-[#00373c] mb-4">Service, Aftersales und Qualität</h3>
+          <p class="font-body text-[#4c7377] leading-relaxed">
+            Protokolle, Prüfberichte, Wissensdatenbanken: Bereiche mit hohem Verwaltungsaufwand und klarem KI-Potenzial. Use Cases priorisieren, umsetzen, Wirkung messen.
+          </p>
+        </div>
+
+        <div class="bg-[#f8f9fa] rounded-xl p-8 fade-in stagger-3">
+          <h3 class="font-headline font-bold text-xl text-[#00373c] mb-4">HR und Projektmanagement</h3>
+          <p class="font-body text-[#4c7377] leading-relaxed">
+            Oft zuletzt gedacht, aber mit klarem Potenzial: Stellenprofile, Onboarding-Unterlagen, Statusberichte. Einen konkreten, messbaren Einstieg schaffen.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== LEISTUNGEN ===== -->
+  <section id="leistungen" class="bg-[#f8f9fa] py-20 md:py-28">
+    <div class="max-w-6xl mx-auto px-6">
+
+      <!-- Einleitung mit Foto -->
+      <div class="flex flex-col md:flex-row gap-12 mb-14">
+        <div class="w-full md:w-3/5">
+          <h2 class="font-headline font-bold text-3xl md:text-4xl text-[#00373c] mb-6 fade-in">Leistungen</h2>
+          <div class="max-w-3xl fade-in">
+            <p class="font-body text-[#00373c] text-lg leading-relaxed mb-4">
+              KI wird genutzt. Aber ihre Wirkung bleibt oft zufällig: Der eine spart zwei Stunden. Die andere bekommt unbrauchbare Ergebnisse. Gute Lösungen verschwinden in privaten Notizen. Größere Use Cases werden diskutiert, aber nicht sauber umgesetzt.
+            </p>
+            <p class="font-body text-[#00373c] text-lg leading-relaxed mb-4">
+              Ich helfe Business Unit-, Abteilungs- und Teamleitern im produzierenden Mittelstand und bei Finanzdienstleistern, aus dieser Situation herauszukommen. Nicht mit mehr Tools. Nicht mit mehr Trainings. Sondern mit einer gemeinsamen KI-Arbeitsumgebung, in der jeder Kollege weiß, welche Aufgaben wie durch KI unterstützt werden. Die dazu notwendigen KI-Skills, -Agenten und -Workflows sind in einer gemeinsamen KI-Toolumgebung direkt nutzbar und wiederverwendbar.
+            </p>
+            <p class="font-body text-[#00373c] text-lg leading-relaxed">
+              Dafür verwende ich den Begriff "KI-Betriebssystem".
+            </p>
+          </div>
+        </div>
+        <div class="w-full md:w-2/5 flex">
+          <img src="Fotos-Christoph/Mair___2024_07_24__037.webp" alt="Christoph Mair" style="width: 100%; height: auto; align-self: center;">
+        </div>
+      </div>
+
+      <!-- ---- Produkt 1 ---- -->
+      <div class="bg-white rounded-xl shadow-sm p-8 md:p-12 mb-8 fade-in">
+
+        <h3 class="font-headline font-bold text-2xl md:text-3xl text-[#00373c] mt-1 mb-2">KI wirksam machen. Messbar.</h3>
+        <p class="font-body text-[#939393] mb-8">Aufbau eines "KI-Betriebssystems" in drei Phasen für einen Bereich (Team, Abteilung oder Business Unit).</p>
+
+        <!-- 3 Phasen -->
+        <div class="grid md:grid-cols-3 gap-6 mb-10">
+
+          <!-- Phase 1 -->
+          <div class="bg-[#f8f9fa] rounded-xl p-6">
+            <span class="inline-block bg-[#00ffa1] text-[#00373c] text-[10px] font-headline font-bold px-3 py-1 rounded-full mb-4">Phase 1</span>
+            <h4 class="font-headline font-bold text-lg text-[#00373c] mb-3">Quick-Win-Sprint</h4>
+            <p class="font-body text-[#939393] text-sm mb-4">3 Wochen. Direkter Einstieg in einem kompakten Format:</p>
+            <ul class="space-y-3 mb-5">
+              <li class="font-body text-sm text-[#00373c] flex items-start gap-2">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none" class="flex-shrink-0 mt-0.5" style="display:inline-block;vertical-align:middle"><path d="M2.5 8.5L6 12L13.5 4.5" stroke="#00373c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                KI-Grundlagenwissen direkt an praxisnahen Aufgaben aufbauen
+              </li>
+              <li class="font-body text-sm text-[#00373c] flex items-start gap-2">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none" class="flex-shrink-0 mt-0.5" style="display:inline-block;vertical-align:middle"><path d="M2.5 8.5L6 12L13.5 4.5" stroke="#00373c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                Use-Case-Discovery: Konkrete Anwendungsfälle finden, qualifizieren und priorisieren
+              </li>
+              <li class="font-body text-sm text-[#00373c] flex items-start gap-2">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none" class="flex-shrink-0 mt-0.5" style="display:inline-block;vertical-align:middle"><path d="M2.5 8.5L6 12L13.5 4.5" stroke="#00373c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                Ersten Quick Win umsetzen: Ein nutzbarer KI-Skill oder KI-Agent, der im Bereich von mehreren Personen genutzt werden kann
+              </li>
+              <li class="font-body text-sm text-[#00373c] flex items-start gap-2">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none" class="flex-shrink-0 mt-0.5" style="display:inline-block;vertical-align:middle"><path d="M2.5 8.5L6 12L13.5 4.5" stroke="#00373c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                Erste Messpunkte für KI-Wirkung definieren
+              </li>
+            </ul>
+            <div class="pt-4 border-t border-gray-200">
+              <p class="font-body text-xs text-[#939393] leading-relaxed">
+                <strong class="text-[#00373c]">Ergebnis:</strong> Priorisierte Liste von Quick Wins und Value Cases, erster nutzbarer KI-Skill oder -Agent, erste Messpunkte.
+              </p>
+            </div>
+          </div>
+
+          <!-- Phase 2 -->
+          <div class="bg-[#00373c] rounded-xl p-6">
+            <span class="inline-block bg-[#00ffa1] text-[#00373c] text-[10px] font-headline font-bold px-3 py-1 rounded-full mb-4">Phase 2</span>
+            <h4 class="font-headline font-bold text-lg text-white mb-2">Aufbauphase KI-Betriebssystem</h4>
+            <p class="font-body text-white/60 text-sm mb-5">8 bis 12 Wochen. KI-Betriebssystem mit 7 Bausteinen:</p>
+            <p class="font-body text-white/45 text-xs uppercase tracking-widest mb-2">KI-Bausteine</p>
+            <ol class="space-y-2 mb-5">
+              <li class="font-body text-sm text-white flex items-start gap-2"><span class="text-[#00ffa1] font-bold flex-shrink-0">1.</span>Gemeinsame Wissensbasis</li>
+              <li class="font-body text-sm text-white flex items-start gap-2"><span class="text-[#00ffa1] font-bold flex-shrink-0">2.</span>Wiederverwendbare KI-Skills</li>
+              <li class="font-body text-sm text-white flex items-start gap-2"><span class="text-[#00ffa1] font-bold flex-shrink-0">3.</span>Passende KI-Agenten für konkrete Aufgaben</li>
+              <li class="font-body text-sm text-white flex items-start gap-2"><span class="text-[#00ffa1] font-bold flex-shrink-0">4.</span>KI-Workflows</li>
+            </ol>
+            <p class="font-body text-white/45 text-xs uppercase tracking-widest mb-2">Organisatorische Bausteine</p>
+            <ol class="space-y-2">
+              <li class="font-body text-sm text-white flex items-start gap-2"><span class="text-[#00ffa1] font-bold flex-shrink-0">1.</span>KI-Enabler mit Mandat und Zeitbudget</li>
+              <li class="font-body text-sm text-white flex items-start gap-2"><span class="text-[#00ffa1] font-bold flex-shrink-0">2.</span>Schlanke Governance</li>
+              <li class="font-body text-sm text-white flex items-start gap-2"><span class="text-[#00ffa1] font-bold flex-shrink-0">3.</span>Messung von Anfang an</li>
+            </ol>
+          </div>
+
+          <!-- Phase 3 -->
+          <div class="bg-[#f8f9fa] rounded-xl p-6">
+            <span class="inline-block bg-[#00ffa1] text-[#00373c] text-[10px] font-headline font-bold px-3 py-1 rounded-full mb-4">Phase 3</span>
+            <h4 class="font-headline font-bold text-lg text-[#00373c] mb-3">Skalierung</h4>
+            <p class="font-body text-[#939393] text-sm leading-relaxed">
+              Entscheidung, welche KI-Lösungen auf weitere Bereiche ausgerollt werden. Grundlage: die Ergebnisse und Messdaten aus Phase 2.
+            </p>
+          </div>
+
+        </div>
+
+        <!-- Was das in der Praxis bedeutet -->
+        <div class="bg-[#f8f9fa] rounded-xl p-6 md:p-8">
+          <h4 class="font-headline font-bold text-base text-[#00373c] mb-5">Was das in der Praxis bedeutet</h4>
+          <p class="font-body text-[#00373c] text-sm leading-relaxed mb-3">
+            Ein mittelständisches Unternehmen aus dem produzierenden Gewerbe, Frühjahr 2026. 30 Produktmanager, ihre Team- und Abteilungsleiter. Co-Pilot ist ausgerollt, alle nutzen KI täglich. Alle sagen: Wir arbeiten schon mit KI.
+          </p>
+          <p class="font-body text-[#00373c] text-sm leading-relaxed mb-3">
+            Dann arbeiten wir gemeinsam an einem der zeitintensivsten Bereiche im Produktmanagement: Marktanalyse.
+          </p>
+          <p class="font-body text-[#00373c] text-sm leading-relaxed mb-6">
+            Der Unterschied entsteht nicht durch ein weiteres Tool, sondern durch den gemeinsamen Aufbau und die Nutzung spezialisierter KI-Agenten mit klarem Kontext, Auftrag und Ablauf.
+          </p>
+          <!-- Vorher/Nachher Tabelle -->
+          <div class="rounded-xl overflow-hidden border border-gray-200 mb-4">
+
+            <!-- Header (ab sm sichtbar) -->
+            <div class="hidden sm:grid sm:grid-cols-3">
+              <div class="px-5 py-3 bg-[#f8f9fa]">
+                <span class="font-headline font-bold text-[10px] text-[#939393] uppercase tracking-widest">Aufgabe</span>
+              </div>
+              <div class="px-5 py-3 bg-[#f8f9fa]">
+                <span class="font-headline font-bold text-[10px] text-[#939393] uppercase tracking-widest">Vorher</span>
+              </div>
+              <div class="px-5 py-3 bg-[#00373c]">
+                <span class="font-headline font-bold text-[10px] text-[#00ffa1] uppercase tracking-widest">Nachher</span>
+              </div>
+            </div>
+
+            <!-- Zeile 1: Marktsegmentierung -->
+            <div class="sm:grid sm:grid-cols-3 border-b border-gray-100">
+              <div class="px-5 pt-4 pb-0 sm:py-5 bg-white sm:flex sm:items-center">
+                <span class="font-headline font-bold text-sm text-[#00373c]">Marktsegmentierung</span>
+              </div>
+              <div class="grid grid-cols-2 sm:contents">
+                <div class="px-5 py-4 sm:py-5 bg-white sm:flex sm:items-center">
+                  <div>
+                    <p class="sm:hidden font-body text-[10px] text-[#939393] uppercase tracking-widest mb-1.5">Vorher</p>
+                    <p class="line-through leading-none"><span class="font-headline font-bold text-2xl text-[#939393]">2–3</span><span class="font-body text-xs text-[#939393] ml-1.5">Tage</span></p>
+                  </div>
+                </div>
+                <div class="px-5 py-4 sm:py-5 bg-[#00373c] sm:flex sm:items-center">
+                  <div>
+                    <p class="sm:hidden font-body text-[10px] text-[#00ffa1] uppercase tracking-widest mb-1.5">Nachher</p>
+                    <p class="leading-none"><span class="font-headline font-bold text-2xl text-[#00ffa1]">2–3</span><span class="font-body text-xs text-white/70 ml-1.5">Stunden</span></p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Zeile 2: Kundenbedarfsanalyse -->
+            <div class="sm:grid sm:grid-cols-3 border-b border-gray-100">
+              <div class="px-5 pt-4 pb-0 sm:py-5 bg-white sm:flex sm:items-center">
+                <span class="font-headline font-bold text-sm text-[#00373c]">Kundenbedarfsanalyse</span>
+              </div>
+              <div class="grid grid-cols-2 sm:contents">
+                <div class="px-5 py-4 sm:py-5 bg-white sm:flex sm:items-center">
+                  <div>
+                    <p class="sm:hidden font-body text-[10px] text-[#939393] uppercase tracking-widest mb-1.5">Vorher</p>
+                    <p class="line-through leading-none"><span class="font-headline font-bold text-2xl text-[#939393]">2–5</span><span class="font-body text-xs text-[#939393] ml-1.5">Tage</span></p>
+                  </div>
+                </div>
+                <div class="px-5 py-4 sm:py-5 bg-[#00373c] sm:flex sm:items-center">
+                  <div>
+                    <p class="sm:hidden font-body text-[10px] text-[#00ffa1] uppercase tracking-widest mb-1.5">Nachher</p>
+                    <p class="leading-none"><span class="font-headline font-bold text-2xl text-[#00ffa1]">3–4</span><span class="font-body text-xs text-white/70 ml-1.5">Stunden</span></p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Zeile 3: Wettbewerbsanalyse -->
+            <div class="sm:grid sm:grid-cols-3">
+              <div class="px-5 pt-4 pb-0 sm:py-5 bg-white sm:flex sm:items-center">
+                <span class="font-headline font-bold text-sm text-[#00373c]">Wettbewerbsanalyse</span>
+              </div>
+              <div class="grid grid-cols-2 sm:contents">
+                <div class="px-5 py-4 sm:py-5 bg-white sm:flex sm:items-center">
+                  <div>
+                    <p class="sm:hidden font-body text-[10px] text-[#939393] uppercase tracking-widest mb-1.5">Vorher</p>
+                    <p class="line-through leading-none"><span class="font-headline font-bold text-2xl text-[#939393]">1–2</span><span class="font-body text-xs text-[#939393] ml-1.5">Tage</span></p>
+                  </div>
+                </div>
+                <div class="px-5 py-4 sm:py-5 bg-[#00373c] sm:flex sm:items-center">
+                  <div>
+                    <p class="sm:hidden font-body text-[10px] text-[#00ffa1] uppercase tracking-widest mb-1.5">Nachher</p>
+                    <p class="leading-none"><span class="font-headline font-bold text-2xl text-[#00ffa1]">2–4</span><span class="font-body text-xs text-white/70 ml-1.5">Stunden</span></p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Zusammenfassung -->
+          <div class="bg-[#00373c] rounded-xl px-6 py-4">
+            <p class="font-headline font-bold text-[#00ffa1] text-sm leading-relaxed">
+              Zeitersparnis: ca. 15 Tage pro Produktmanager und Jahr. Für 30 Produktmanager: ca. 450 Tage pro Jahr.
+            </p>
+          </div>
+        </div>
+
+      </div><!-- /Produkt 1 -->
+
+      <!-- ---- Produkt 2 ---- -->
+      <div class="bg-white rounded-xl shadow-sm p-8 md:p-12 mb-8 fade-in">
+
+        <h3 class="font-headline font-bold text-2xl md:text-3xl text-[#00373c] mt-1 mb-1">AI-Powered Produkt-Businessplan</h3>
+        <p class="font-body text-[#939393] mb-2">Training in Kooperation mit <a href="https://pm1.de/" target="_blank" rel="noopener" class="underline hover:text-[#4c7377] transition-colors">PM1 – Produktmanagement Performance in Industrie und B2B</a> · powered by ReleasingRocks</p>
+        <p class="font-body text-[#939393] mb-8">3 x 4,5 Stunden Online-Live-Training</p>
+
+        <div class="grid md:grid-cols-2 gap-10">
+          <div>
+
+            <div class="mb-5">
+              <p class="font-headline font-bold text-xs text-[#939393] uppercase tracking-widest mb-1">Für wen</p>
+              <p class="font-body text-[#00373c] leading-relaxed">Produktmanager und Leiter Produktmanagement im produzierenden Mittelstand mit Erfahrung in strategischem Produktmanagement. Auch Business Development Manager mit ähnlichem Aufgabenprofil.</p>
+            </div>
+
+            <div class="mb-5">
+              <p class="font-headline font-bold text-xs text-[#939393] uppercase tracking-widest mb-1">Der Schmerzpunkt</p>
+              <p class="font-body text-[#00373c] leading-relaxed">Der Produkt-Businessplan ist das Herzstück der strategischen PM-Arbeit. Aber für eine systematische Marktanalyse fehlt im Alltag oft schlicht die Zeit. Marktsegmentierung, Kundenanalyse, Wettbewerbsrecherche: alles wichtig, alles aufwändig, alles zu langsam.</p>
+            </div>
+
+            <div class="mb-6">
+              <p class="font-headline font-bold text-xs text-[#939393] uppercase tracking-widest mb-1">Was du mitnimmst</p>
+              <p class="font-body text-[#00373c] leading-relaxed">Fix-und-fertige KI-Agenten, eine eigene Prompt-Bibliothek und eine KI-Arbeitsumgebung, die du nach dem Training direkt im Alltag nutzt. Tool-agnostisch – unabhängig davon, welches KI-Tool dein Unternehmen einsetzt.</p>
+            </div>
+
+            <p class="font-body text-[#939393] text-sm">
+              Nächste Termine: <a href="https://pm1.de/training/pm1-ai-powered-produkt-businessplan/" target="_blank" rel="noopener" class="text-[#00373c] underline hover:text-[#4c7377] transition-colors">PM1 – AI-Powered Produkt-Businessplan</a>
+            </p>
+          </div>
+
+          <div>
+            <div class="flex items-center gap-3 mb-5">
+              <span class="font-headline font-bold text-xs text-[#939393] uppercase tracking-widest">Net Promoter Score</span>
+              <span class="bg-[#00ffa1] text-[#00373c] font-headline font-bold text-sm rounded-full px-3 py-1">100</span>
+            </div>
+            <div class="space-y-5">
+              <blockquote class="border-l-4 border-[#00ffa1] pl-5">
+                <p class="font-body text-[#00373c] text-sm italic leading-relaxed">"Die KI Assistenten sind ein enormer Mehrwert. Der rote Faden mit den 6 Assistenten und dem Produkt-Businessplan fand ich super. Ich habe enorm viel gelernt."</p>
+              </blockquote>
+              <blockquote class="border-l-4 border-[#00ffa1] pl-5">
+                <p class="font-body text-[#00373c] text-sm italic leading-relaxed">"Man muss kein KI Spezialist sein, um mitzukommen und praktische Anwendungen zu bedienen. Das ist sehr positiv. Macht die alltägliche Anwendung möglich."</p>
+              </blockquote>
+              <blockquote class="border-l-4 border-[#00ffa1] pl-5">
+                <p class="font-body text-[#00373c] text-sm italic leading-relaxed">"Agenten sind sehr praxisorientiert! Die PM spezifischen Agenten waren super, um den Nutzen von Agenten für meine Arbeit viel besser fassen zu können."</p>
+              </blockquote>
+              <blockquote class="border-l-4 border-[#00ffa1] pl-5">
+                <p class="font-body text-[#00373c] text-sm italic leading-relaxed">"Schulung, Demo, Praxis. War gut. Alles auf den Punkt. Kurz und Knapp."</p>
+              </blockquote>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /Produkt 2 -->
+
+      <!-- ---- Was ich nicht mache ---- -->
+      <div class="bg-[#00373c] rounded-xl p-8 md:p-12 fade-in">
+        <h3 class="font-headline font-bold text-2xl text-white mb-3">Was ich nicht mache</h3>
+        <p class="font-body text-white/60 mb-8">Ich sage auch, wann KI nicht die richtige Antwort ist:</p>
+        <div class="grid md:grid-cols-3 gap-6">
+          <div>
+            <h4 class="font-headline font-bold text-[#00ffa1] mb-2">Strukturierte Daten hoher Qualität</h4>
+            <p class="font-body text-white/65 text-sm leading-relaxed">Klassische Automatisierung ist oft besser</p>
+          </div>
+          <div>
+            <h4 class="font-headline font-bold text-[#00ffa1] mb-2">Prozessprobleme</h4>
+            <p class="font-body text-white/65 text-sm leading-relaxed">Ineffiziente Prozesse erst optimieren, nicht mit KI reparieren</p>
+          </div>
+          <div>
+            <h4 class="font-headline font-bold text-[#00ffa1] mb-2">Grenzen generativer KI</h4>
+            <p class="font-body text-white/65 text-sm leading-relaxed">Halluzination und mangelnde Reproduzierbarkeit sind systemisch</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===== ÜBER MICH ===== -->
+  <section id="ueber-mich" class="bg-white py-20 md:py-28">
+    <div class="max-w-6xl mx-auto px-6">
+
+      <!-- Intro + Foto -->
+      <div class="flex flex-col md:flex-row gap-12 mb-20 fade-in">
+        <div class="w-full md:w-3/5">
+          <h2 class="font-headline font-bold text-3xl md:text-4xl text-[#00373c] mb-12 fade-in">Über mich</h2>
+          <p class="font-body text-lg text-[#00373c] leading-relaxed mb-5">
+            Ich bin Christoph Mair. Ich helfe Business Unit Leitern, Abteilungs- und Teamleitern im produzierenden Mittelstand und bei Finanzdienstleistern, KI wirksam zu machen. Messbar.
+          </p>
+          <p class="font-body text-lg text-[#00373c] leading-relaxed">
+            Mein Hintergrund: Wirtschaftsingenieur, MBA, über 9 Jahre selbständig, mehr als 20 Jahre Change-Erfahrung in 30+ Unternehmen. Ich komme aus der Agile-Welt und habe diesen Ansatz bewusst in die KI-Transformation überführt: Probleme wirklich verstehen, Hypothesen bilden, verproben, Mehrwert messen, lernen.
+          </p>
+        </div>
+        <div class="w-full md:w-2/5 flex">
+          <img src="Fotos-Christoph/Mair___2024_07_24__153.webp" alt="Christoph Mair" style="width: 100%; height: auto; align-self: center;">
+        </div>
+      </div>
+
+      <!-- Stationen -->
+      <div class="mb-20 fade-in">
+        <h3 class="font-headline font-bold text-2xl text-[#00373c] mb-10">Stationen der Lernreise</h3>
+        <div class="ml-3">
+
+          <div class="relative pl-8 pb-8 border-l-2 border-[#4c7377]">
+            <div class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-[#f8f9fa] border-2 border-[#4c7377]"></div>
+            <h4 class="font-headline font-bold text-[#00373c] mb-1">Kfz-Mechaniker-Gesellenprüfung (Note 1,5)</h4>
+            <p class="font-body text-[#939393] text-sm leading-relaxed">Handwerk vor Theorie. Wissen, wie Dinge wirklich funktionieren.</p>
+          </div>
+
+          <div class="relative pl-8 pb-8 border-l-2 border-[#4c7377]">
+            <div class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-[#f8f9fa] border-2 border-[#4c7377]"></div>
+            <h4 class="font-headline font-bold text-[#00373c] mb-1">Studium Wirtschaftsingenieur (THI, Note 1,7)</h4>
+            <p class="font-body text-[#939393] text-sm leading-relaxed">Know-how an der Schnittstelle zwischen Technik und Wirtschaft.</p>
+          </div>
+
+          <div class="relative pl-8 pb-8 border-l-2 border-[#4c7377]">
+            <div class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-[#f8f9fa] border-2 border-[#4c7377]"></div>
+            <h4 class="font-headline font-bold text-[#00373c] mb-1">MBA ESADE Barcelona (Note 1,6)</h4>
+            <p class="font-body text-[#939393] text-sm leading-relaxed">Vertiefung von Management- und Leadership-Themen.</p>
+          </div>
+
+          <div class="relative pl-8 pb-8 border-l-2 border-[#4c7377]">
+            <div class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-[#f8f9fa] border-2 border-[#4c7377]"></div>
+            <h4 class="font-headline font-bold text-[#00373c] mb-1">Projektmanagement und Agile in der Praxis (ab 2005)</h4>
+            <p class="font-body text-[#939393] text-sm leading-relaxed">Lean, Agile, Scrum, SAFe, Kanban, Flight Levels, OKRs in verschiedenen Rollen und Branchen.</p>
+          </div>
+
+          <div class="relative pl-8 pb-8 border-l-2 border-[#4c7377]">
+            <div class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-[#f8f9fa] border-2 border-[#4c7377]"></div>
+            <h4 class="font-headline font-bold text-[#00373c] mb-1">Gründung Releasing Rocks (Februar 2017)</h4>
+            <p class="font-body text-[#939393] text-sm leading-relaxed">Selbständig als Agile Enterprise Coach und Berater. Über 30 Kundenunternehmen, Schwerpunkt produzierender Mittelstand und Finanzdienstleistungen.</p>
+          </div>
+
+          <div class="relative pl-8">
+            <div class="absolute -left-[10px] top-1.5 w-[18px] h-[18px] rounded-full bg-[#00ffa1] border-2 border-[#00373c]"></div>
+            <h4 class="font-headline font-bold text-[#00373c] mb-1">KI-Pivot (ab 2024)</h4>
+            <p class="font-body text-[#939393] text-sm leading-relaxed">
+              Strategische Entscheidung: Agile-Methoden bleiben Fundament, neuer Kontext ist KI-Transformation. 9 abgeschlossene KI-Trainings mit insgesamt über 400 Stunden. Erstes KI-Beratungsprojekt: "KI im Vertrieb" bei einem deutschen Versicherungsunternehmen (2025/2026).
+            </p>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Mein Ansatz -->
+      <div class="bg-[#f8f9fa] rounded-xl p-8 md:p-12 mb-10 fade-in">
+        <h3 class="font-headline font-bold text-2xl text-[#00373c] mb-5">Mein Ansatz</h3>
+        <p class="font-body text-[#00373c] leading-relaxed mb-5">
+          KI-Wirkung entsteht nicht durch mehr Tools, mehr Trainings oder mehr Experimente. Sie entsteht durch eine gemeinsame Arbeitsweise, die KI dauerhaft in den Alltag eines Bereichs verankert und von Anfang an misst.
+        </p>
+        <p class="font-body text-[#00373c] leading-relaxed mb-8">Ich bringe drei Dinge mit, die selten zusammenkommen:</p>
+        <div class="grid md:grid-cols-3 gap-5 mb-8">
+          <div class="bg-white rounded-xl p-6 shadow-sm">
+            <h4 class="font-headline font-bold text-[#00373c] mb-2">Management-Beratung</h4>
+            <p class="font-body text-[#939393] text-sm leading-relaxed">Probleme wirklich verstehen, Use Cases priorisieren, Wirkung messen</p>
+          </div>
+          <div class="bg-white rounded-xl p-6 shadow-sm">
+            <h4 class="font-headline font-bold text-[#00373c] mb-2">Change-Management</h4>
+            <p class="font-body text-[#939393] text-sm leading-relaxed">Menschen mitnehmen, KI-Enabler aufbauen, Adoption sichern</p>
+          </div>
+          <div class="bg-white rounded-xl p-6 shadow-sm">
+            <h4 class="font-headline font-bold text-[#00373c] mb-2">Tech-Verständnis</h4>
+            <p class="font-body text-[#939393] text-sm leading-relaxed">Nicht nur Wissen, was KI kann und was nicht und Anti-Patterns erkennen, sondern auch KI-Skills, KI-Agenten und KI-Workflows umsetzen</p>
+          </div>
+        </div>
+        <p class="font-body text-[#00373c] leading-relaxed">
+          Ich begleite nicht bis zur Strategie und verschwinde dann. Ich bleibe, bis die Wirkung messbar ist.
+        </p>
+      </div>
+
+      <!-- Agile als Fundament -->
+      <div class="mb-12 fade-in">
+        <h3 class="font-headline font-bold text-2xl text-[#00373c] mb-4">Agile als Fundament</h3>
+        <p class="font-body text-[#00373c] leading-relaxed max-w-3xl">
+          Mehr als 15 Jahre Agile-Praxis sind mein Handwerkszeug, kein Selbstzweck. Design Thinking, Lean Startup, Scrum, SAFe, Kanban, Flight Levels: Diese Methoden bleiben relevant, weil iterativ-inkrementelles Vorgehen der beste Weg ist, KI-Potenzial zu heben. Gleicher Ansatz, neuer Kontext.
+        </p>
+      </div>
+
+      <!-- KI-Ausbildung -->
+      <div class="bg-[#f8f9fa] rounded-xl p-8 md:p-10 mb-12 fade-in">
+        <h3 class="font-headline font-bold text-2xl text-[#00373c] mb-3">KI-Ausbildung</h3>
+        <p class="font-body text-[#00373c] leading-relaxed mb-2">
+          Über 400 Stunden in KI-Trainings und Zertifizierungen seit 2023. Kontinuierliches Lernen, keine einmalige Zertifizierung.
+        </p>
+        <p class="font-body text-[#939393] text-sm mb-5">Ausgewählte Abschlüsse:</p>
+        <ul class="space-y-3">
+          <li class="font-body text-sm text-[#00373c] flex items-start gap-2">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none" class="flex-shrink-0 mt-0.5" style="display:inline-block;vertical-align:middle"><path d="M2.5 8.5L6 12L13.5 4.5" stroke="#00373c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Master Business with AI (MBAI) | <a href="https://www.leadersofai.com/" target="_blank" rel="noopener" class="underline hover:text-[#4c7377] transition-colors">Leaders of AI</a>
+          </li>
+          <li class="font-body text-sm text-[#00373c] flex items-start gap-2">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none" class="flex-shrink-0 mt-0.5" style="display:inline-block;vertical-align:middle"><path d="M2.5 8.5L6 12L13.5 4.5" stroke="#00373c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            AI FIRST School | <a href="https://ai-first.ai/school" target="_blank" rel="noopener" class="underline hover:text-[#4c7377] transition-colors">AI FIRST GmbH</a>
+          </li>
+          <li class="font-body text-sm text-[#00373c] flex items-start gap-2">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none" class="flex-shrink-0 mt-0.5" style="display:inline-block;vertical-align:middle"><path d="M2.5 8.5L6 12L13.5 4.5" stroke="#00373c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            3 Spezialisierungen zu Generative AI und Prompt Engineering | <a href="https://www.coursera.org/partners/vanderbilt" target="_blank" rel="noopener" class="underline hover:text-[#4c7377] transition-colors">Vanderbilt University (Coursera)</a>
+          </li>
+          <li class="font-body text-sm text-[#00373c] flex items-start gap-2">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none" class="flex-shrink-0 mt-0.5" style="display:inline-block;vertical-align:middle"><path d="M2.5 8.5L6 12L13.5 4.5" stroke="#00373c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <a href="https://www.elementsofai.com/" target="_blank" rel="noopener" class="underline hover:text-[#4c7377] transition-colors">Elements of AI</a> | University of Helsinki
+          </li>
+        </ul>
+      </div>
+
+      <!-- Prämissen -->
+      <div class="mb-16 fade-in">
+        <h3 class="font-headline font-bold text-2xl text-[#00373c] mb-8">Prämissen der Zusammenarbeit</h3>
+        <div class="grid md:grid-cols-2 gap-7">
+
+          <div class="border-l-4 border-[#00ffa1] pl-6 py-1">
+            <h4 class="font-headline font-bold text-[#00373c] mb-2">Wirkung vor Aktivität.</h4>
+            <p class="font-body text-[#939393] leading-relaxed text-sm">Ich messe von Anfang an. Nicht am Ende des Projekts, sondern ab Woche 1.</p>
+          </div>
+
+          <div class="border-l-4 border-[#00ffa1] pl-6 py-1">
+            <h4 class="font-headline font-bold text-[#00373c] mb-2">Ehrlichkeit vor Gefälligkeit.</h4>
+            <p class="font-body text-[#939393] leading-relaxed text-sm">Ich sage auch, wann KI nicht die Antwort ist. Und ich sage es früh genug, damit kein Budget verschwendet wird.</p>
+          </div>
+
+          <div class="border-l-4 border-[#00ffa1] pl-6 py-1">
+            <h4 class="font-headline font-bold text-[#00373c] mb-2">Konzept und Umsetzung aus einer Hand.</h4>
+            <p class="font-body text-[#939393] leading-relaxed text-sm">Ich schreibe keine Strategie-Papiere, die dann jemand anderes umsetzen muss. KI-Skills, Agenten und Workflows baue ich selbst, gemeinsam mit dir und deinem Team. Was wir erarbeiten, ist vom ersten Tag an nutzbar.</p>
+          </div>
+
+          <div class="border-l-4 border-[#00ffa1] pl-6 py-1">
+            <h4 class="font-headline font-bold text-[#00373c] mb-2">Veränderung kommt von innen.</h4>
+            <p class="font-body text-[#939393] leading-relaxed text-sm">Ich begleite und schaffe den Rahmen: Verlässlichkeit, Ehrlichkeit, Fokus auf echte Wirkung. Aber der Treiber für Veränderung muss aus der Organisation selbst kommen. Das bedeutet Commitment der Führung, Bereitschaft zum Experimentieren und die Fähigkeit, Ungewohntes auch gegen Widerstand durchzusetzen.</p>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Kundenstimmen -->
+      <div class="fade-in">
+        <h3 class="font-headline font-bold text-2xl text-[#00373c] mb-2">Kundenstimmen</h3>
+        <p class="font-body text-[#939393] text-sm mb-8">Stimmen aus über 9 Jahren Beratungspraxis</p>
+        <div class="grid md:grid-cols-2 gap-8">
+
+          <blockquote class="bg-[#f8f9fa] rounded-xl p-8">
+            <p class="font-body text-[#00373c] text-sm leading-relaxed italic mb-6">
+              "Meiner Meinung hast du einen unglaublich wertvollen Beitrag in den letzten Monaten geleistet. Ich habe dich als sehr fokussiert, ergebnisorientiert und durchsetzungsstark erlebt. Genau das, was wir in unserer Transformation brauchen. Zugleich warst du immer wertschätzend und beziehungsorientiert, was mir persönlich sehr wichtig ist. Ich hoffe sehr, dass wir nochmal auf dich und deine Expertise zurückgreifen können."
+            </p>
+            <footer>
+              <strong class="font-headline font-bold text-[#00373c] block">Sybille Pape</strong>
+              <span class="font-body text-[#939393] text-sm">Head of Solutions Development and Technology, SMA Solar Technology AG</span>
+            </footer>
+          </blockquote>
+
+          <blockquote class="bg-[#f8f9fa] rounded-xl p-8">
+            <p class="font-body text-[#00373c] text-sm leading-relaxed italic mb-6">
+              "He possesses that rare skill to set up interdisciplinary teams. He is tireless in mingling the various expertise, introducing their skills and new methodologies until they truly collaborate in order to achieve the best outcome for everyone. If you need someone to drive a change, he should be your first choice."
+            </p>
+            <footer>
+              <strong class="font-headline font-bold text-[#00373c] block">Dipl.-Des. Ariane Jäger</strong>
+              <span class="font-body text-[#939393] text-sm">Senior UX Consultant and Managing Partner, Usetree GmbH</span>
+            </footer>
+          </blockquote>
+
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===== FALLSTUDIEN ===== -->
+  <section id="fallstudien" class="bg-[#f8f9fa] py-20 md:py-28">
+    <div class="max-w-6xl mx-auto px-6">
+
+      <h2 class="font-headline font-bold text-3xl md:text-4xl text-[#00373c] mb-3 fade-in">Aus der Praxis</h2>
+      <p class="font-body text-[#939393] mb-12 fade-in">Projekte, die für sich sprechen.</p>
+
+      <!-- KI im Vertrieb (Hauptfallstudie) -->
+      <div class="bg-[#00373c] rounded-xl p-8 md:p-12 mb-8 fade-in">
+
+        <div class="flex items-center gap-3 mb-6">
+          <span class="bg-[#00ffa1] text-[#00373c] text-[10px] font-headline font-bold px-3 py-1 rounded-full uppercase">Neu</span>
+          <span class="text-white/45 text-sm font-body">2025 / 2026</span>
+        </div>
+
+        <h3 class="font-headline font-bold text-2xl md:text-3xl text-white mb-1">KI im Vertrieb</h3>
+        <p class="font-headline font-bold text-[#00ffa1] mb-8">Versicherungsbranche | Deutschland</p>
+
+        <div class="grid md:grid-cols-3 gap-8 mb-8">
+          <div>
+            <h4 class="font-body text-white/45 text-xs uppercase tracking-widest mb-3">Projekt</h4>
+            <p class="font-body text-white text-sm leading-relaxed">KI-Transformationsberatung für Vertriebsagenturen eines deutschen Versicherungsunternehmens</p>
+          </div>
+          <div>
+            <h4 class="font-body text-white/45 text-xs uppercase tracking-widest mb-3">Herausforderung</h4>
+            <p class="font-body text-white text-sm leading-relaxed">Wie kann KI den Agenturalltag, insbesondere bei Verwaltungsaufgaben, nachhaltig entlasten?</p>
+          </div>
+          <div>
+            <h4 class="font-body text-white/45 text-xs uppercase tracking-widest mb-3">Mehrwert</h4>
+            <p class="font-body text-white text-sm leading-relaxed">Vollständiger KI-Transformationsprozess durchlaufen. Von der Problemerhebung über Use-Case-Priorisierung bis zur Prototypentwicklung.</p>
+          </div>
+        </div>
+
+        <div class="rounded-xl p-6 mb-8" style="background: rgba(255,255,255,0.07)">
+          <h4 class="font-headline font-bold text-white text-sm mb-3">Lernreise</h4>
+          <p class="font-body text-white/65 text-sm leading-relaxed">
+            Ganztägiger Workshop mit 10 Vertriebsagenturen zur Problemerhebung und Priorisierung. Identifizierte Top-Probleme: Medienflut, Prüfung von Versicherungsbedingungen, Gesprächsprotokollierung, Fremdvertragsextraktion, Kundenanalysen. Zweiter Workshop zur Detaillierung des priorisierten Use Cases "Protokollierung persönlicher Kundengespräche", gemeinsam mit Microsoft als Partner. Ergebnis: Detaillierte Customer Journey, priorisiertes MVP, erste Wireframes.
+          </p>
+        </div>
+
+        <blockquote class="border-l-4 border-[#00ffa1] pl-6">
+          <p class="font-body text-white italic leading-relaxed mb-2">
+            "Voller Erfolg beim KI-Workshop für unsere Exklusivpartner!"
+          </p>
+          <footer class="font-body text-white/50 text-sm">Thomas Stoll, Leiter Vertriebsdigitalisierung, Versicherungsunternehmen</footer>
+        </blockquote>
+        <p class="font-body text-white/30 text-xs mt-5 italic">(Unternehmensname auf Wunsch des Auftraggebers nicht öffentlich genannt.)</p>
+
+      </div>
+
+      <!-- Fundament: Agile-Erfahrung -->
+      <div class="bg-white rounded-xl shadow-sm p-8 md:p-10 fade-in">
+        <h3 class="font-headline font-bold text-xl text-[#00373c] mb-4">Fundament: 15+ Jahre Change-Erfahrung</h3>
+        <p class="font-body text-[#939393] leading-relaxed mb-8 max-w-2xl">
+          Vor dem KI-Pivot: Mehr als 30 Kundenunternehmen, Schwerpunkt produzierender Mittelstand und Finanzdienstleistungen. Agile-Transformationen, Teamaufbau, Organisationsentwicklung. Diese Erfahrung ist das Fundament, aus dem heraus KI-Transformation gelingt.
+        </p>
+        <div class="grid sm:grid-cols-3 gap-4">
+          <div class="bg-[#f8f9fa] rounded-xl p-5 text-center">
+            <div class="font-headline font-bold text-3xl text-[#00373c]">30+</div>
+            <div class="font-body text-sm text-[#939393] mt-1">Kundenunternehmen</div>
+          </div>
+          <div class="bg-[#f8f9fa] rounded-xl p-5 text-center">
+            <div class="font-headline font-bold text-3xl text-[#00373c]">20+</div>
+            <div class="font-body text-sm text-[#939393] mt-1">Jahre Change-Erfahrung</div>
+          </div>
+          <div class="bg-[#f8f9fa] rounded-xl p-5 text-center">
+            <div class="font-headline font-bold text-3xl text-[#00373c]">9+</div>
+            <div class="font-body text-sm text-[#939393] mt-1">Jahre selbständig</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===== KONTAKT ===== -->
+  <section id="kontakt" class="relative py-20 md:py-28" style="background-image: url('Fotos-Christoph/Mair___2024_07_24__108.webp'); background-size: cover; background-position: center top;">
+    <div class="absolute inset-0 z-0" style="background-color: rgba(0,55,60,0.78);"></div>
+    <div class="relative z-[1] max-w-6xl mx-auto px-6 text-center">
+
+      <h2 class="font-headline font-bold text-3xl md:text-4xl text-white mb-5 fade-in">Lass uns reden.</h2>
+      <p class="font-body text-white/65 text-lg mb-10 max-w-lg mx-auto fade-in">
+        Schreib mir, was dich beschäftigt. Ich melde mich innerhalb von 24 Stunden.
+      </p>
+      <div class="flex flex-col sm:flex-row gap-4 justify-center fade-in">
+        <a href="https://calendly.com/christoph-mair/produktivmeeting" target="_blank" rel="noopener"
+           class="inline-block bg-[#00ffa1] text-[#00373c] font-headline font-bold rounded-full px-8 py-4 text-base hover:bg-[#00e691] transition-colors">
+          Gespräch buchen
+        </a>
+        <a href="mailto:christoph.mair@releasing.rocks"
+           class="inline-block border border-white/25 text-white font-body rounded-full px-8 py-4 text-base hover:border-[#00ffa1] hover:text-[#00ffa1] transition-colors">
+          Schreib mir direkt
+        </a>
+      </div>
+      <!-- Kontaktinfos -->
+      <div class="mt-10 pt-8 border-t border-white/20 flex flex-col items-center gap-2 fade-in">
+        <p class="font-body text-white/70 text-sm">Christoph Mair</p>
+        <p class="font-body text-white/70 text-sm">Lilienweg 2c</p>
+        <p class="font-body text-white/70 text-sm">85235 Odelzhausen</p>
+        <a href="tel:+4917696152808" class="font-body text-white/70 text-sm no-underline hover:text-[#00ffa1] transition-colors">+49 176 9615 2808</a>
+        <a href="mailto:christoph.mair@releasing.rocks" class="font-body text-white/70 text-sm no-underline hover:text-[#00ffa1] transition-colors">christoph.mair@releasing.rocks</a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="bg-[#00373c] border-t border-[#00ffa1]">
+    <div class="max-w-6xl mx-auto px-6 py-4 flex flex-col md:flex-row md:items-center md:justify-between gap-2">
+      <div class="font-body text-white text-sm">&copy; 2026 Releasing Rocks. Alle Rechte vorbehalten.</div>
+      <div class="flex gap-6">
+        <a href="impressum.html" class="font-body text-white text-sm hover:text-[#00ffa1] transition-colors">Impressum</a>
+        <a href="datenschutz.html" class="font-body text-white text-sm hover:text-[#00ffa1] transition-colors">Datenschutz</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===== JS: Mobile Menu + Scroll Animations ===== -->
+  <script>
+    // Mobile menu + burger icon toggle
+    const burger = document.getElementById('burger');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const burgerIcon = document.getElementById('burger-icon');
+    const BURGER_D = 'M4 6h16M4 12h16M4 18h16';
+    const CLOSE_D  = 'M6 18L18 6M6 6l12 12';
+
+    function openMenu() {
+      mobileMenu.classList.remove('hidden');
+      burgerIcon.setAttribute('d', CLOSE_D);
+      burger.setAttribute('aria-label', 'Menü schließen');
+    }
+    function closeMenu() {
+      mobileMenu.classList.add('hidden');
+      burgerIcon.setAttribute('d', BURGER_D);
+      burger.setAttribute('aria-label', 'Menü öffnen');
+    }
+
+    burger.addEventListener('click', () => {
+      mobileMenu.classList.contains('hidden') ? openMenu() : closeMenu();
+    });
+    mobileMenu.querySelectorAll('a').forEach(link => link.addEventListener('click', closeMenu));
+    window.addEventListener('scroll', () => {
+      if (!mobileMenu.classList.contains('hidden')) closeMenu();
+    }, { passive: true });
+
+    // Active nav link on scroll (desktop only)
+    const desktopNavLinks = document.querySelectorAll('#desktop-nav a[href^="#"]');
+    const navObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const id = '#' + entry.target.id;
+          desktopNavLinks.forEach(link => {
+            const active = link.getAttribute('href') === id;
+            link.style.color = active ? '#00ffa1' : '';
+            link.style.textDecoration = active ? 'underline' : '';
+          });
+        }
+      });
+    }, { rootMargin: '-80px 0px -50% 0px', threshold: 0 });
+    document.querySelectorAll('section[id]').forEach(s => navObserver.observe(s));
+
+    // Scroll fade-in
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+  </script>
+
+</body>
+</html>
