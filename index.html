@@ -924,13 +924,13 @@
       if (!mobileMenu.classList.contains('hidden')) closeMenu();
     }, { passive: true });
 
-    // Active nav link on scroll (desktop only)
-    const desktopNavLinks = document.querySelectorAll('#desktop-nav a[href^="#"]');
+    // Active nav link on scroll (desktop + mobile)
+    const navLinks = document.querySelectorAll('#desktop-nav a[href^="#"], #mobile-menu a[href^="#"]');
     const navObserver = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
           const id = '#' + entry.target.id;
-          desktopNavLinks.forEach(link => {
+          navLinks.forEach(link => {
             const active = link.getAttribute('href') === id;
             link.style.color = active ? '#00ffa1' : '';
             link.style.textDecoration = active ? 'underline' : '';
