@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Newsletter – Releasing Rocks</title>
+  <meta name="robots" content="noindex">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="Schriftarten/fonts.css" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'primary':   '#00373c',
+            'accent':    '#00ffa1',
+            'lightbg':   '#f8f9fa',
+            'graymid':   '#939393',
+            'tealmid':   '#4c7377',
+          },
+          fontFamily: {
+            'headline': ['Lexend Deca', 'sans-serif'],
+            'body':     ['Kumbh Sans', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Kumbh Sans', sans-serif; color: #00373c; }
+    h1, h2, h3, h4, h5 { font-family: 'Lexend Deca', sans-serif; }
+    .feld { width: 100%; border: 1px solid #4c7377; border-radius: 0.5rem; padding: 0.65rem 0.8rem; background: #fff; }
+    :focus-visible { outline: 3px solid #00373c; outline-offset: 2px; }
+    .honeypot { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-white antialiased">
+
+  <!-- ===== NAVIGATION ===== -->
+  <nav class="fixed top-0 left-0 right-0 z-50 bg-white shadow-sm">
+    <div class="max-w-6xl mx-auto px-6 py-3 flex items-center justify-between">
+
+      <!-- Logo -->
+      <a href="index.html" class="flex items-center group">
+        <img src="Logo-RR/RR-logo-2025.webp" alt="Releasing Rocks Logo" class="h-12 w-auto flex-shrink-0">
+      </a>
+
+      <!-- Desktop Navigation -->
+      <div id="desktop-nav" class="hidden md:flex items-center gap-8">
+        <a href="index.html#leistungen" class="text-[#00373c]/80 hover:text-[#00373c] transition-colors font-body text-xs font-semibold tracking-widest uppercase" style="font-variant: small-caps;">Leistungen</a>
+        <a href="index.html#ueber-mich" class="text-[#00373c]/80 hover:text-[#00373c] transition-colors font-body text-xs font-semibold tracking-widest uppercase" style="font-variant: small-caps;">Über mich</a>
+        <a href="index.html#fallstudien" class="text-[#00373c]/80 hover:text-[#00373c] transition-colors font-body text-xs font-semibold tracking-widest uppercase" style="font-variant: small-caps;">Fallstudien</a>
+        <a href="index.html#kontakt" class="text-[#00373c]/80 hover:text-[#00373c] transition-colors font-body text-xs font-semibold tracking-widest uppercase" style="font-variant: small-caps;">Kontakt</a>
+        <a href="https://calendly.com/christoph-mair/produktivmeeting" target="_blank" rel="noopener"
+           class="bg-[#00ffa1] text-[#00373c] font-headline font-bold rounded-full px-5 py-2 text-sm hover:bg-[#00e691] transition-colors">
+          Gespräch buchen
+        </a>
+      </div>
+
+      <!-- Mobile Burger -->
+      <button id="burger" class="md:hidden text-[#00373c] p-1" aria-label="Menü öffnen">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path id="burger-icon" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-100 px-6 py-5 flex flex-col gap-5">
+      <a href="index.html#leistungen"  class="text-[#00373c]/80 hover:text-[#00373c] font-body text-xs font-semibold tracking-widest uppercase" style="font-variant: small-caps;">Leistungen</a>
+      <a href="index.html#ueber-mich"  class="text-[#00373c]/80 hover:text-[#00373c] font-body text-xs font-semibold tracking-widest uppercase" style="font-variant: small-caps;">Über mich</a>
+      <a href="index.html#fallstudien" class="text-[#00373c]/80 hover:text-[#00373c] font-body text-xs font-semibold tracking-widest uppercase" style="font-variant: small-caps;">Fallstudien</a>
+      <a href="index.html#kontakt"     class="text-[#00373c]/80 hover:text-[#00373c] font-body text-xs font-semibold tracking-widest uppercase" style="font-variant: small-caps;">Kontakt</a>
+      <a href="https://calendly.com/christoph-mair/produktivmeeting" target="_blank" rel="noopener"
+         class="inline-block w-fit bg-[#00ffa1] text-[#00373c] font-headline font-bold rounded-full px-6 py-3 text-sm hover:bg-[#00e691] transition-colors">
+        Gespräch buchen
+      </a>
+    </div>
+  </nav>
+
+  <!-- ===== MAIN CONTENT ===== -->
+  <main class="bg-[#f8f9fa] pt-28 pb-20">
+    <div class="max-w-xl mx-auto px-6">
+
+      <a href="index.html" class="inline-flex items-center gap-2 font-body text-sm text-[#00373c]/70 hover:text-[#00373c] transition-colors mb-8">
+        ← Zurück zur Startseite
+      </a>
+
+      <p id="demo-hinweis" hidden class="mb-6 rounded-lg border border-amber-400 bg-amber-50 px-4 py-3 text-sm">
+        Demo-Modus: Es wird nichts gesendet und nichts gespeichert.
+      </p>
+
+      <h1 class="font-headline font-bold text-3xl md:text-4xl mb-4">Newsletter-Anmeldung</h1>
+      <p class="mb-8 leading-relaxed">Trag Dich ein. Danach bekommst Du eine E-Mail, mit der Du Deine Anmeldung bestätigst.</p>
+
+      <noscript><p class="mb-6">Für die Anmeldung muss JavaScript aktiviert sein.</p></noscript>
+
+      <form id="anmeldung" method="post" class="bg-white rounded-2xl shadow-sm p-6 md:p-8 space-y-5">
+        <p class="text-sm text-[#4c7377]">Felder mit * sind Pflichtfelder.</p>
+
+        <div class="grid sm:grid-cols-2 gap-5">
+          <div>
+            <label for="vorname" class="block font-semibold mb-1">Vorname *</label>
+            <input id="vorname" name="vorname" type="text" required maxlength="100" autocomplete="given-name" class="feld">
+          </div>
+          <div>
+            <label for="nachname" class="block font-semibold mb-1">Nachname *</label>
+            <input id="nachname" name="nachname" type="text" required maxlength="100" autocomplete="family-name" class="feld">
+          </div>
+        </div>
+
+        <div>
+          <label for="email" class="block font-semibold mb-1">E-Mail *</label>
+          <input id="email" name="email" type="email" required maxlength="254" autocomplete="email" class="feld">
+        </div>
+
+        <div>
+          <label for="organisation" class="block font-semibold mb-1">Organisation <span class="font-normal text-[#4c7377]">(optional)</span></label>
+          <input id="organisation" name="organisation" type="text" maxlength="200" autocomplete="organization" class="feld">
+        </div>
+
+        <input type="hidden" id="quelle" name="quelle" value="website">
+
+        <!-- Honeypot: für Menschen unsichtbar -->
+        <div class="honeypot" aria-hidden="true">
+          <label for="hp_feld">Dieses Feld bitte leer lassen</label>
+          <input id="hp_feld" name="hp_feld" type="text" tabindex="-1" autocomplete="off">
+        </div>
+
+        <div class="flex items-start gap-3">
+          <input id="einwilligung" name="einwilligung" type="checkbox" required class="mt-1 h-5 w-5 flex-shrink-0 accent-[#00373c]">
+          <label for="einwilligung" class="text-sm leading-relaxed">Ich möchte den Newsletter von ReleasingRocks per E-Mail erhalten und willige in die Verarbeitung meiner Angaben (Vorname, Nachname, E-Mail, optional Organisation) für den Versand ein. Damit ReleasingRocks sieht, welche Inhalte hilfreich sind, wird erfasst, ob ich den Newsletter öffne und welche Links ich anklicke. Ich kann meine Einwilligung jederzeit mit Wirkung für die Zukunft widerrufen, zum Beispiel über den Abmeldelink in jeder Mail. *</label>
+        </div>
+        <p class="text-sm">Mehr dazu in der <a href="datenschutz.html" target="_blank" rel="noopener" class="underline">Datenschutzerklärung (öffnet in neuem Tab)</a>.</p>
+
+        <p id="fehler" role="alert" tabindex="-1" hidden class="rounded-lg border border-red-400 bg-red-50 px-4 py-3 text-sm text-red-900"></p>
+
+        <button id="senden" type="submit" class="w-full bg-[#00ffa1] text-[#00373c] font-headline font-bold rounded-full px-6 py-3 hover:bg-[#00e691] transition-colors disabled:opacity-60 disabled:cursor-wait">
+          Anmelden
+        </button>
+        <p id="status" role="status" class="sr-only"></p>
+      </form>
+
+      <div id="erfolg" tabindex="-1" hidden class="bg-white rounded-2xl shadow-sm p-6 md:p-8 border-t-4 border-[#00ffa1]">
+        <h2 class="font-headline font-bold text-xl mb-3">Bitte bestätige Deine Anmeldung per E-Mail</h2>
+        <p class="leading-relaxed">Öffne den Link in der E-Mail und bestätige dort per Knopf. Findest Du sie nicht, schau auch im Spam-Ordner nach.</p>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="bg-[#00373c] border-t border-[#00ffa1]">
+    <div class="max-w-6xl mx-auto px-6 py-4 flex flex-col md:flex-row md:items-center md:justify-between gap-2">
+      <div class="font-body text-white text-sm">&copy; 2026 Releasing Rocks. Alle Rechte vorbehalten.</div>
+      <div class="flex gap-6">
+        <a href="newsletter-anmeldung.html" class="font-body text-white text-sm hover:text-[#00ffa1] transition-colors">Newsletter</a>
+        <a href="impressum.html" class="font-body text-white text-sm hover:text-[#00ffa1] transition-colors">Impressum</a>
+        <a href="datenschutz.html" class="font-body text-white text-sm hover:text-[#00ffa1] transition-colors">Datenschutz</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const burger = document.getElementById('burger');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const burgerIcon = document.getElementById('burger-icon');
+    const BURGER_D = 'M4 6h16M4 12h16M4 18h16';
+    const CLOSE_D  = 'M6 18L18 6M6 6l12 12';
+
+    function openMenu() {
+      mobileMenu.classList.remove('hidden');
+      burgerIcon.setAttribute('d', CLOSE_D);
+      burger.setAttribute('aria-label', 'Menü schließen');
+    }
+    function closeMenu() {
+      mobileMenu.classList.add('hidden');
+      burgerIcon.setAttribute('d', BURGER_D);
+      burger.setAttribute('aria-label', 'Menü öffnen');
+    }
+
+    burger.addEventListener('click', () => {
+      mobileMenu.classList.contains('hidden') ? openMenu() : closeMenu();
+    });
+    mobileMenu.querySelectorAll('a').forEach(link => link.addEventListener('click', closeMenu));
+    window.addEventListener('scroll', () => {
+      if (!mobileMenu.classList.contains('hidden')) closeMenu();
+    }, { passive: true });
+  </script>
+
+  <script>
+    // URL der Apps-Script-Web-App (endet auf /exec). Leer = Demo-Modus.
+    const WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbyk9uS0HIjxZIH5hZlocWo_nMYCbcbXOnCIM3YNjIB3mVob7PIXo2HjDQScP9u3mgFb/exec';
+
+    const form = document.getElementById('anmeldung');
+    const knopf = document.getElementById('senden');
+    const fehler = document.getElementById('fehler');
+    const statusText = document.getElementById('status');
+    const erfolg = document.getElementById('erfolg');
+    const params = new URLSearchParams(location.search);
+
+    const q = (params.get('q') || '').toLowerCase();
+    document.getElementById('quelle').value = ['linkedin', 'training', 'website'].includes(q) ? q : 'website';
+    document.getElementById('demo-hinweis').hidden = WEB_APP_URL !== '';
+
+    async function absenden(daten) {
+      if (!WEB_APP_URL) {
+        // Demo: mit ?demo=fehler lässt sich der Fehlerzustand ansehen.
+        await new Promise(r => setTimeout(r, 1200));
+        return { ok: params.get('demo') !== 'fehler' };
+      }
+      const abbruch = new AbortController();
+      const timer = setTimeout(() => abbruch.abort(), 20000);
+      try {
+        const antwort = await fetch(WEB_APP_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(daten),
+          signal: abbruch.signal
+        });
+        return await antwort.json();
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      if (knopf.disabled) return;
+      const daten = Object.fromEntries(new FormData(form));
+      daten.einwilligung = document.getElementById('einwilligung').checked;
+
+      fehler.hidden = true;
+      knopf.disabled = true;
+      knopf.textContent = 'Wird gesendet ...';
+      statusText.textContent = 'Deine Anmeldung wird gesendet.';
+
+      let ergebnis;
+      try {
+        ergebnis = await absenden(daten);
+      } catch (e) {
+        ergebnis = { ok: false };
+      }
+
+      knopf.disabled = false;
+      knopf.textContent = 'Anmelden';
+      statusText.textContent = '';
+
+      if (ergebnis.ok) {
+        form.hidden = true;
+        erfolg.hidden = false;
+        erfolg.focus();
+      } else {
+        fehler.textContent = ergebnis.meldung || 'Das hat leider nicht geklappt. Bitte versuch es später noch einmal.';
+        fehler.hidden = false;
+        fehler.focus();
+      }
+    });
+  </script>
+
+</body>
+</html>
