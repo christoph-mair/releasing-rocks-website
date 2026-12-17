@@ -191,8 +191,12 @@
   </script>
 
   <script>
-    // URL der Apps-Script-Web-App (endet auf /exec). Leer = Demo-Modus.
-    const WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbyk9uS0HIjxZIH5hZlocWo_nMYCbcbXOnCIM3YNjIB3mVob7PIXo2HjDQScP9u3mgFb/exec';
+    // URLs der Apps-Script-Web-Apps (enden auf /exec). Auf releasing.rocks gilt die echte, sonst (lokal, als Datei, Testumgebung) die Test-Web-App.
+    // Beide leer = Demo-Modus.
+    const WEB_APP_URL_LIVE = 'https://script.google.com/macros/s/AKfycbyk9uS0HIjxZIH5hZlocWo_nMYCbcbXOnCIM3YNjIB3mVob7PIXo2HjDQScP9u3mgFb/exec';
+    const WEB_APP_URL_TEST = 'https://script.google.com/macros/s/AKfycbxunhiunvj4VkrzNPov4jrZ7SCJ9goOX6sok91UddPNX2q0omJDjTekpPVriyJETMOq5Q/exec';
+    const AUF_LIVE = /(^|\.)releasing\.rocks$/.test(location.hostname);
+    const WEB_APP_URL = AUF_LIVE ? WEB_APP_URL_LIVE : WEB_APP_URL_TEST;
 
     const form = document.getElementById('anmeldung');
     const knopf = document.getElementById('senden');
@@ -203,7 +207,9 @@
 
     const q = (params.get('q') || '').toLowerCase();
     document.getElementById('quelle').value = ['linkedin', 'training', 'website'].includes(q) ? q : 'website';
-    document.getElementById('demo-hinweis').hidden = WEB_APP_URL !== '';
+    const hinweis = document.getElementById('demo-hinweis');
+    hinweis.hidden = WEB_APP_URL !== '' && AUF_LIVE;
+    if (WEB_APP_URL !== '' && !AUF_LIVE) hinweis.textContent = 'Testumgebung: Die Anmeldung geht an die Test-Web-App und die Test-Tabelle.';
 
     async function absenden(daten) {
       if (!WEB_APP_URL) {
