@@ -34,6 +34,7 @@
     :focus-visible { outline: 3px solid #00373c; outline-offset: 2px; }
     .honeypot { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
     [hidden] { display: none !important; }
+      h1, h2, h3 { overflow-wrap: break-word; hyphens: auto; }
   </style>
 </head>
 <body class="bg-white antialiased">
@@ -43,15 +44,16 @@
     <div class="max-w-6xl mx-auto px-6 py-3 flex items-center justify-between">
 
       <!-- Logo -->
-      <a href="index.html" class="flex items-center group">
-        <img src="Logo-RR/RR-logo-2025.webp" alt="Releasing Rocks Logo" class="h-12 w-auto flex-shrink-0">
+      <a href="index.html" class="flex items-center group flex-shrink-0">
+        <img src="Logo-RR/RR-logo-2025.webp" alt="Releasing Rocks Logo" class="h-12 w-auto max-w-none flex-shrink-0">
       </a>
 
       <!-- Desktop Navigation -->
-      <div id="desktop-nav" class="hidden md:flex items-center gap-8">
+      <div id="desktop-nav" class="hidden lg:flex items-center gap-5 xl:gap-8">
         <a href="index.html#leistungen" class="text-[#00373c]/80 hover:text-[#00373c] transition-colors font-body text-xs font-semibold tracking-widest uppercase" style="font-variant: small-caps;">Leistungen</a>
         <a href="index.html#ueber-mich" class="text-[#00373c]/80 hover:text-[#00373c] transition-colors font-body text-xs font-semibold tracking-widest uppercase" style="font-variant: small-caps;">Über mich</a>
         <a href="index.html#fallstudien" class="text-[#00373c]/80 hover:text-[#00373c] transition-colors font-body text-xs font-semibold tracking-widest uppercase" style="font-variant: small-caps;">Fallstudien</a>
+        <a href="wissen.html" class="text-[#00373c]/80 hover:text-[#00373c] transition-colors font-body text-xs font-semibold tracking-widest uppercase" style="font-variant: small-caps;">Wissen</a>
         <a href="index.html#kontakt" class="text-[#00373c]/80 hover:text-[#00373c] transition-colors font-body text-xs font-semibold tracking-widest uppercase" style="font-variant: small-caps;">Kontakt</a>
         <a href="https://calendly.com/christoph-mair/produktivmeeting" target="_blank" rel="noopener"
            class="bg-[#00ffa1] text-[#00373c] font-headline font-bold rounded-full px-5 py-2 text-sm hover:bg-[#00e691] transition-colors">
@@ -60,7 +62,7 @@
       </div>
 
       <!-- Mobile Burger -->
-      <button id="burger" class="md:hidden text-[#00373c] p-1" aria-label="Menü öffnen">
+      <button id="burger" class="lg:hidden text-[#00373c] p-1" aria-label="Menü öffnen">
         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path id="burger-icon" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
         </svg>
@@ -68,10 +70,11 @@
     </div>
 
     <!-- Mobile Menu -->
-    <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-100 px-6 py-5 flex flex-col gap-5">
+    <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-gray-100 px-6 py-5 flex flex-col gap-5">
       <a href="index.html#leistungen"  class="text-[#00373c]/80 hover:text-[#00373c] font-body text-xs font-semibold tracking-widest uppercase" style="font-variant: small-caps;">Leistungen</a>
       <a href="index.html#ueber-mich"  class="text-[#00373c]/80 hover:text-[#00373c] font-body text-xs font-semibold tracking-widest uppercase" style="font-variant: small-caps;">Über mich</a>
       <a href="index.html#fallstudien" class="text-[#00373c]/80 hover:text-[#00373c] font-body text-xs font-semibold tracking-widest uppercase" style="font-variant: small-caps;">Fallstudien</a>
+      <a href="wissen.html" class="text-[#00373c]/80 hover:text-[#00373c] font-body text-xs font-semibold tracking-widest uppercase" style="font-variant: small-caps;">Wissen</a>
       <a href="index.html#kontakt"     class="text-[#00373c]/80 hover:text-[#00373c] font-body text-xs font-semibold tracking-widest uppercase" style="font-variant: small-caps;">Kontakt</a>
       <a href="https://calendly.com/christoph-mair/produktivmeeting" target="_blank" rel="noopener"
          class="inline-block w-fit bg-[#00ffa1] text-[#00373c] font-headline font-bold rounded-full px-6 py-3 text-sm hover:bg-[#00e691] transition-colors">
@@ -93,7 +96,7 @@
       </p>
 
       <h1 class="font-headline font-bold text-3xl md:text-4xl mb-4">Newsletter-Anmeldung</h1>
-      <p class="mb-8 leading-relaxed">Trag Dich ein. Danach bekommst Du eine E-Mail, mit der Du Deine Anmeldung bestätigst.</p>
+      <p class="mb-8 leading-relaxed">Trag dich ein. Danach bekommst du eine E-Mail, mit der du deine Anmeldung bestätigst.</p>
 
       <noscript><p class="mb-6">Für die Anmeldung muss JavaScript aktiviert sein.</p></noscript>
 
@@ -144,8 +147,8 @@
       </form>
 
       <div id="erfolg" tabindex="-1" hidden class="bg-white rounded-2xl shadow-sm p-6 md:p-8 border-t-4 border-[#00ffa1]">
-        <h2 class="font-headline font-bold text-xl mb-3">Bitte bestätige Deine Anmeldung per E-Mail</h2>
-        <p class="leading-relaxed">Öffne den Link in der E-Mail und bestätige dort per Knopf. Findest Du sie nicht, schau auch im Spam-Ordner nach.</p>
+        <h2 class="font-headline font-bold text-xl mb-3">Bitte bestätige deine Anmeldung per E-Mail</h2>
+        <p class="leading-relaxed">Öffne den Link in der E-Mail und bestätige dort per Knopf. Findest du sie nicht, schau auch im Spam-Ordner nach.</p>
       </div>
 
     </div>

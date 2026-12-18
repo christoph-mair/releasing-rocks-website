@@ -2,6 +2,42 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://releasing.rocks/</loc>
-    <lastmod>2026-07-23</lastmod>
+    <lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://releasing.rocks/wissen.html</loc>
+    <lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://releasing.rocks/wissen/readiness-check.html</loc>
+    <lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://releasing.rocks/wissen/quick-wins.html</loc>
+    <lastmod>2026-11-27</lastmod>
+  </url>
+  <url>
+    <loc>https://releasing.rocks/wissen/kontextprofil.html</loc>
+    <lastmod>2026-11-12</lastmod>
+  </url>
+  <url>
+    <loc>https://releasing.rocks/wissen/ki-wirkung-messen.html</loc>
+    <lastmod>2026-07-08</lastmod>
+  </url>
+  <url>
+    <loc>https://releasing.rocks/wissen/werner-workshopmeister.html</loc>
+    <lastmod>2026-04-28</lastmod>
+  </url>
+  <url>
+    <loc>https://releasing.rocks/wissen/vera-clearvoice.html</loc>
+    <lastmod>2026-04-14</lastmod>
+  </url>
+  <url>
+    <loc>https://releasing.rocks/wissen/simon-sparring-partner.html</loc>
+    <lastmod>2026-03-26</lastmod>
+  </url>
+  <url>
+    <loc>https://releasing.rocks/wissen/karla-conversation-coach.html</loc>
+    <lastmod>2026-03-05</lastmod>
   </url>
 </urlset>

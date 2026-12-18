@@ -71,6 +71,7 @@ redirect_from:
     .stagger-2 { transition-delay: 0.2s; }
     .stagger-3 { transition-delay: 0.3s; }
     section[id] { scroll-margin-top: 80px; }
+      h1, h2, h3 { overflow-wrap: break-word; hyphens: auto; }
   </style>
   <script type="application/ld+json">
   {
@@ -155,15 +156,16 @@ redirect_from:
     <div class="max-w-6xl mx-auto px-6 py-3 flex items-center justify-between">
 
       <!-- Logo -->
-      <a href="#hero" class="flex items-center group">
-        <img src="Logo-RR/RR-logo-2025.webp" alt="Releasing Rocks Logo" class="h-12 w-auto flex-shrink-0">
+      <a href="#hero" class="flex items-center group flex-shrink-0">
+        <img src="Logo-RR/RR-logo-2025.webp" alt="Releasing Rocks Logo" class="h-12 w-auto max-w-none flex-shrink-0">
       </a>
 
       <!-- Desktop Navigation -->
-      <div id="desktop-nav" class="hidden md:flex items-center gap-8">
+      <div id="desktop-nav" class="hidden lg:flex items-center gap-5 xl:gap-8">
         <a href="#leistungen" class="text-[#00373c]/80 hover:text-[#00373c] transition-colors font-body text-xs font-semibold tracking-widest uppercase" style="font-variant: small-caps;">Leistungen</a>
         <a href="#ueber-mich" class="text-[#00373c]/80 hover:text-[#00373c] transition-colors font-body text-xs font-semibold tracking-widest uppercase" style="font-variant: small-caps;">Über mich</a>
         <a href="#fallstudien" class="text-[#00373c]/80 hover:text-[#00373c] transition-colors font-body text-xs font-semibold tracking-widest uppercase" style="font-variant: small-caps;">Fallstudien</a>
+        <a href="wissen.html" class="text-[#00373c]/80 hover:text-[#00373c] transition-colors font-body text-xs font-semibold tracking-widest uppercase" style="font-variant: small-caps;">Wissen</a>
         <a href="#kontakt" class="text-[#00373c]/80 hover:text-[#00373c] transition-colors font-body text-xs font-semibold tracking-widest uppercase" style="font-variant: small-caps;">Kontakt</a>
         <a href="https://www.linkedin.com/in/christoph-mair/" target="_blank" rel="noopener" aria-label="LinkedIn-Profil von Christoph Mair" class="text-[#00373c]/80 hover:text-[#00373c] transition-colors">
           <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
@@ -175,7 +177,7 @@ redirect_from:
       </div>
 
       <!-- Mobile Burger -->
-      <button id="burger" class="md:hidden text-[#00373c] p-1" aria-label="Menü öffnen">
+      <button id="burger" class="lg:hidden text-[#00373c] p-1" aria-label="Menü öffnen">
         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path id="burger-icon" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
         </svg>
@@ -183,10 +185,11 @@ redirect_from:
     </div>
 
     <!-- Mobile Menu -->
-    <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-100 px-6 py-5 flex flex-col gap-5">
+    <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-gray-100 px-6 py-5 flex flex-col gap-5">
       <a href="#leistungen"  class="text-[#00373c]/80 hover:text-[#00373c] font-body text-xs font-semibold tracking-widest uppercase" style="font-variant: small-caps;">Leistungen</a>
       <a href="#ueber-mich"  class="text-[#00373c]/80 hover:text-[#00373c] font-body text-xs font-semibold tracking-widest uppercase" style="font-variant: small-caps;">Über mich</a>
       <a href="#fallstudien" class="text-[#00373c]/80 hover:text-[#00373c] font-body text-xs font-semibold tracking-widest uppercase" style="font-variant: small-caps;">Fallstudien</a>
+      <a href="wissen.html" class="text-[#00373c]/80 hover:text-[#00373c] font-body text-xs font-semibold tracking-widest uppercase" style="font-variant: small-caps;">Wissen</a>
       <a href="#kontakt"     class="text-[#00373c]/80 hover:text-[#00373c] font-body text-xs font-semibold tracking-widest uppercase" style="font-variant: small-caps;">Kontakt</a>
       <a href="https://www.linkedin.com/in/christoph-mair/" target="_blank" rel="noopener" class="flex items-center gap-2 text-[#00373c]/80 hover:text-[#00373c] font-body text-xs font-semibold tracking-widest uppercase" style="font-variant: small-caps;">
         <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
@@ -1005,10 +1008,10 @@ redirect_from:
   <section class="bg-white py-14 md:py-16">
     <div class="max-w-6xl mx-auto px-6 flex flex-col md:flex-row md:items-center md:justify-between gap-6 fade-in">
       <div>
-        <h2 class="font-headline font-bold text-2xl md:text-3xl text-[#00373c] mb-3">Noch nicht so weit für ein Gespräch?</h2>
-        <p class="font-body text-[#00373c]/80 leading-relaxed">Im Newsletter bekommst Du gelegentlich Impulse, wie KI in Deinem Bereich messbar wirkt. Jederzeit abbestellbar.</p>
+        <h2 class="font-headline font-bold text-3xl md:text-4xl text-[#00373c] mb-3">Noch nicht so weit für ein Gespräch?</h2>
+        <p class="font-body text-[#00373c]/80 leading-relaxed">Im Newsletter bekommst du gelegentlich Impulse, wie KI in deinem Bereich messbar wirkt. Jederzeit abbestellbar.</p>
       </div>
-      <a href="newsletter-anmeldung.html" class="self-start md:self-auto flex-shrink-0 border-2 border-[#00373c] text-[#00373c] font-headline font-bold rounded-full px-6 py-3 text-sm hover:bg-[#00373c] hover:text-white transition-colors">
+      <a href="newsletter-anmeldung.html" class="self-start md:self-auto flex-shrink-0 border-2 border-[#00373c] text-[#00373c] font-headline font-bold rounded-full px-8 py-4 text-base hover:bg-[#00373c] hover:text-white transition-colors">
         Zum Newsletter
       </a>
     </div>
@@ -1018,7 +1021,7 @@ redirect_from:
   <footer class="bg-[#00373c] border-t border-[#00ffa1]">
     <div class="max-w-6xl mx-auto px-6 py-4 flex flex-col md:flex-row md:items-center md:justify-between gap-2">
       <div class="font-body text-white text-sm">&copy; 2026 Releasing Rocks. Alle Rechte vorbehalten.</div>
-      <div class="flex items-center gap-6">
+      <div class="flex flex-wrap items-center gap-x-6 gap-y-2">
         <a href="newsletter-anmeldung.html" class="font-body text-white text-sm hover:text-[#00ffa1] transition-colors">Newsletter</a>
         <a href="impressum.html" class="font-body text-white text-sm hover:text-[#00ffa1] transition-colors">Impressum</a>
         <a href="datenschutz.html" class="font-body text-white text-sm hover:text-[#00ffa1] transition-colors">Datenschutz</a>

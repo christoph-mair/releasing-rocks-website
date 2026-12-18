@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Die meisten wissen, was KI kostet. Kaum einer, was sie bringt. – Releasing Rocks</title>
+  <meta name="description" content="Ein Pulscheck beim AI Transformation Camp in Karlsruhe und ein Drei-Ebenen-Modell, mit dem aus Gefühl eine belastbare Aussage wird.">
+  <link rel="canonical" href="https://releasing.rocks/wissen/ki-wirkung-messen.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Releasing Rocks">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:url" content="https://releasing.rocks/wissen/ki-wirkung-messen.html">
+  <meta property="og:title" content="Die meisten wissen, was KI kostet. Kaum einer, was sie bringt. – Releasing Rocks">
+  <meta property="og:description" content="Ein Pulscheck beim AI Transformation Camp in Karlsruhe und ein Drei-Ebenen-Modell, mit dem aus Gefühl eine belastbare Aussage wird.">
+  <meta property="og:image" content="https://releasing.rocks/wissen/bilder/pulscheck-flipchart.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Die meisten wissen, was KI kostet. Kaum einer, was sie bringt. – Releasing Rocks">
+  <meta name="twitter:description" content="Ein Pulscheck beim AI Transformation Camp in Karlsruhe und ein Drei-Ebenen-Modell, mit dem aus Gefühl eine belastbare Aussage wird.">
+  <meta name="twitter:image" content="https://releasing.rocks/wissen/bilder/pulscheck-flipchart.jpg">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { theme: { extend: {
+      colors: { 'primary':'#00373c','accent':'#00ffa1','lightbg':'#f8f9fa','graymid':'#939393','tealmid':'#4c7377' },
+      fontFamily: { 'headline':['Lexend Deca','sans-serif'], 'body':['Kumbh Sans','sans-serif'] }
+    } } }
+  </script>
+  <link href="../Schriftarten/fonts.css" rel="stylesheet">
+  <style>
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Kumbh Sans', sans-serif; color: #00373c; }
+    h1, h2, h3, h4, h5 { font-family: 'Lexend Deca', sans-serif; }
+    @media (min-width: 900px) { .breakout { width: min(1000px, 94vw); position: relative; left: 50%; transform: translateX(-50%); } }
+    [hidden] { display: none !important; }
+    .filter-knopf { border-color: rgba(0,55,60,.3); }
+    .filter-knopf:hover { border-color: #00373c; }
+    .filter-knopf[aria-pressed="true"] { background: #00373c; color: #fff; border-color: #00373c; }
+    :focus-visible { outline: 3px solid #00373c; outline-offset: 2px; }
+    .text-fliess p, .text-fliess ul, .text-fliess ol { margin-bottom: 1.1rem; line-height: 1.75; }
+    .text-fliess ul { list-style: disc; padding-left: 1.4rem; }
+    .text-fliess ol { list-style: decimal; padding-left: 1.4rem; }
+    .text-fliess li { margin-bottom: 0.35rem; }
+    h1, h2, h3 { overflow-wrap: break-word; hyphens: auto; }
+    .text-fliess h2 { font-weight: 700; font-size: 1.35rem; margin: 2rem 0 0.8rem; }
+  </style>
+</head>
+<body class="bg-white antialiased">
+
+  <!-- ===== NAVIGATION ===== -->
+  <nav class="fixed top-0 left-0 right-0 z-50 bg-white shadow-sm">
+    <div class="max-w-6xl mx-auto px-6 py-3 flex items-center justify-between">
+      <a href="../index.html" class="flex items-center group flex-shrink-0">
+        <img src="../Logo-RR/RR-logo-2025.webp" alt="Releasing Rocks Logo" class="h-12 w-auto max-w-none flex-shrink-0">
+      </a>
+      <div id="desktop-nav" class="hidden lg:flex items-center gap-5 xl:gap-8">
+        <a href="../index.html#leistungen" class="text-[#00373c]/80 hover:text-[#00373c] transition-colors font-body text-xs font-semibold tracking-widest uppercase" style="font-variant: small-caps;">Leistungen</a>
+        <a href="../index.html#ueber-mich" class="text-[#00373c]/80 hover:text-[#00373c] transition-colors font-body text-xs font-semibold tracking-widest uppercase" style="font-variant: small-caps;">Über mich</a>
+        <a href="../index.html#fallstudien" class="text-[#00373c]/80 hover:text-[#00373c] transition-colors font-body text-xs font-semibold tracking-widest uppercase" style="font-variant: small-caps;">Fallstudien</a>
+        <a href="../wissen.html" class="text-[#00ffa1] hover:text-[#00ffa1] transition-colors font-body text-xs font-semibold tracking-widest uppercase underline" style="font-variant: small-caps;" aria-current="page">Wissen</a>
+        <a href="../index.html#kontakt" class="text-[#00373c]/80 hover:text-[#00373c] transition-colors font-body text-xs font-semibold tracking-widest uppercase" style="font-variant: small-caps;">Kontakt</a>
+        <a href="https://calendly.com/christoph-mair/produktivmeeting" target="_blank" rel="noopener"
+           class="bg-[#00ffa1] text-[#00373c] font-headline font-bold rounded-full px-5 py-2 text-sm hover:bg-[#00e691] transition-colors">
+          Gespräch buchen
+        </a>
+      </div>
+      <button id="burger" class="lg:hidden text-[#00373c] p-1" aria-label="Menü öffnen">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path id="burger-icon" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+      </button>
+    </div>
+    <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-gray-100 px-6 py-5 flex flex-col gap-5">
+      <a href="../index.html#leistungen"  class="text-[#00373c]/80 hover:text-[#00373c] font-body text-xs font-semibold tracking-widest uppercase" style="font-variant: small-caps;">Leistungen</a>
+      <a href="../index.html#ueber-mich"  class="text-[#00373c]/80 hover:text-[#00373c] font-body text-xs font-semibold tracking-widest uppercase" style="font-variant: small-caps;">Über mich</a>
+      <a href="../index.html#fallstudien" class="text-[#00373c]/80 hover:text-[#00373c] font-body text-xs font-semibold tracking-widest uppercase" style="font-variant: small-caps;">Fallstudien</a>
+      <a href="../wissen.html" class="text-[#00ffa1] hover:text-[#00ffa1] font-body text-xs font-semibold tracking-widest uppercase underline" style="font-variant: small-caps;" aria-current="page">Wissen</a>
+      <a href="../index.html#kontakt"     class="text-[#00373c]/80 hover:text-[#00373c] font-body text-xs font-semibold tracking-widest uppercase" style="font-variant: small-caps;">Kontakt</a>
+      <a href="https://calendly.com/christoph-mair/produktivmeeting" target="_blank" rel="noopener"
+         class="inline-block w-fit bg-[#00ffa1] text-[#00373c] font-headline font-bold rounded-full px-6 py-3 text-sm hover:bg-[#00e691] transition-colors">
+        Gespräch buchen
+      </a>
+    </div>
+  </nav>
+
+  <!-- ===== MAIN CONTENT ===== -->
+  <main class="bg-[#f8f9fa] pt-28 pb-20">
+    <div class="max-w-[50rem] mx-auto px-6">
+      <a href="../wissen.html" class="inline-flex items-center gap-2 font-body text-sm text-[#00373c]/70 hover:text-[#00373c] transition-colors mb-8">
+        ← Alle Ausgaben
+      </a>
+      <div class="flex items-center gap-4 mb-5">
+        
+        <div class="flex flex-wrap items-center gap-x-3 gap-y-1 font-body text-sm text-[#4c7377]"><span class="bg-[#c6efdf] text-[#00373c] font-semibold rounded-full px-3 py-0.5">KI-Werkzeuge für den Führungsalltag</span><span>08.07.2026</span><span>4 Min Lesezeit</span></div>
+      </div>
+      <h1 class="font-headline font-bold text-3xl md:text-4xl mb-8 leading-tight">Die meisten wissen, was KI kostet. Kaum einer, was sie bringt.</h1>
+      <article class="font-body text-[#00373c] text-lg text-fliess">
+
+<p>Ich war beim <a href="https://ka.ai-transformation-camp.de/" target="_blank" rel="noopener" class="underline">AI Transformation Camp in Karlsruhe</a>, einem Open Space, bei dem sich Leute treffen, die sich beruflich mit KI-Einführung beschäftigen: Führungskräfte und KI-Verantwortliche aus Unternehmen. Ich habe dort eine Session gestaltet mit dem Titel „KI-Wirkung: Messt ihr schon oder schätzt/fühlt ihr noch?“</p>
+<p>Meine Ausgangsvermutung für die Session: Die meisten Unternehmen wissen genau, wie viel sie für KI ausgeben, aber kaum eines weiß, was dabei rauskommt. Der Pulscheck zu Beginn hat diese Vermutung bestätigt.</p>
+<p>Zum Einstieg habe ich die rund 15 Teilnehmenden gebeten, sich auf einer Skala von 1 (keine Ahnung) bis 5 (harte Zahlen) einzuordnen: Wird bei euch die Wirkung von KI gemessen, oder wird sie eher geschätzt und gefühlt? Das Ergebnis war eindeutig: Fast alle Kreuze landeten bei 0 oder 1.</p>
+<figure class="my-8">
+  <img src="bilder/pulscheck-flipchart.jpg" alt="Flipchart mit dem Pulscheck „KI-Wirkung: Messt ihr schon oder schätzt ihr noch?“ auf einer Skala von 1 bis 5, fast alle Kreuze liegen bei 0 bis 2" loading="lazy" class="w-full max-w-md rounded-2xl">
+  <figcaption class="text-sm text-[#4c7377] mt-2">Der Pulscheck am Flipchart: Fast alle Kreuze liegen bei 0 bis 2.</figcaption>
+</figure>
+<h2>Was gemessen wird</h2>
+<p>Danach haben wir gemeinsam gesammelt, was die Teilnehmenden in ihren Unternehmen tatsächlich messen. Drei Dinge sind bei mir hängen geblieben:</p>
+<ul>
+  <li>Gemessen wird fast ausschließlich, was Geld kostet: Token-Verbrauch, Lizenzanzahl, Kosten pro Monat. Qualität oder Produktivität waren die Ausnahme.</li>
+  <li>Der Grund ist selten Nachlässigkeit. Viele Unternehmen probieren KI gerade erst aus und haben noch nicht festgelegt, was sie daran messen wollen.</li>
+  <li>Der Druck steigt trotzdem. Die Anbieter der großen Sprachmodelle haben mehrfach Preise erhöht oder angekündigt, das zu tun. „Was bekomme ich für mein Geld?“ wird zur unbequemen Pflichtfrage.</li>
+</ul>
+<h2>Drei Ebenen, um Wirkung sichtbar zu machen</h2>
+<p>Am Ende der Session habe ich ein kleines Drei-Ebenen-Modell vorgestellt, mit dem ich bei Kunden gute Erfahrungen gemacht habe. Wirkung wird nicht geschätzt, sondern sichtbar gemacht, von Aktivität über Verankerung zu messbaren Ergebnissen:</p>
+<ol>
+  <li><strong>Ebene 1, Aktivität (Leading Indicator):</strong> Kommt die Organisation überhaupt in Bewegung und in Kontakt mit den KI-Tools? Typische Metrik: Anteil aktiver Nutzer und Trainingsquote.</li>
+  <li><strong>Ebene 2, Verankerung (Kern der Adoption):</strong> Sind KI-Routinen fest im Arbeitsalltag und in echten Prozessen verankert? Typische Metrik: Anzahl produktiver Workflows und Teamroutinen, geprüft über einen 30/60-Tage-Check.</li>
+  <li><strong>Ebene 3, Wirkung (Lagging Indicator):</strong> Zeigt sich das messbar in Effizienz, Qualität und Kosteneinsparung? Typische Metrik: Zeitersparnis pro Aufgabe und Kostenreduktion.</li>
+</ol>
+<figure class="my-8 breakout">
+  <img src="bilder/ki-adoptionsmessung-3-ebenen.jpg" alt="Infografik „Die 3 Ebenen der KI-Adoptionsmessung“: Ebene 1 Aktivität, Ebene 2 Verankerung, Ebene 3 Wirkung, jeweils mit Messfokus, typischer Metrik und Indikatoren für die Praxis" loading="lazy" class="w-full rounded-2xl bg-white">
+  <figcaption class="text-sm text-[#4c7377] mt-2">Quelle: <a href="https://ai-first.ai" target="_blank" rel="noopener" class="underline">AI FIRST</a></figcaption>
+</figure>
+<p>Die reine Nutzungsrate, also nur Logins oder die Trainingsquote zu zählen, ist oft irreführend, weil sie nichts über den tatsächlichen Wertbeitrag aussagt. Erst wenn man alle drei Ebenen zusammen betrachtet, wird aus einem Gefühl eine belastbare Aussage.</p>
+<p>Auf meiner Seite habe ich daraus ein eigenes Format gemacht: „KI-Standort bestimmen. Ehrlich.“ Eine Wirkungs-Scorecard für deinen Bereich, entlang genau dieser drei Ebenen und sechs typischer Bremsen, mit einer klaren Empfehlung für den nächsten Schritt. Aufwand: 3 bis 5 Personentage, bevor du in mehr investierst. <a href="../index.html#leistungen" class="underline">Mehr dazu in den Leistungen.</a></p>
+<p>Falls das Thema Wirksamkeit und „Was krieg ich für mein Geld?“ bei euch gerade relevant ist, melde dich gerne bei mir, dann schauen wir gemeinsam drauf.</p>
+      </article>
+      
+      
+      <div class="grid md:grid-cols-2 gap-4 mt-12">
+        <a href="werner-workshopmeister.html" class="block bg-white rounded-2xl shadow-sm hover:shadow-md transition-shadow p-5 "><span class="font-body text-sm text-[#4c7377]">← Vorherige Ausgabe</span><span class="block font-headline font-bold mt-1">15 Leute, 2 Tage, 1 Ziel: fertige Agenda in 45 Minuten</span></a>
+        <span></span>
+      </div>
+    </div>
+  </main>
+
+  <!-- ===== NEWSLETTER ===== -->
+  <section class="bg-white py-14 md:py-16">
+    <div class="max-w-6xl mx-auto px-6 flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+      <div>
+        <h2 class="font-headline font-bold text-3xl md:text-4xl text-[#00373c] mb-3">Keine Ausgabe verpassen?</h2>
+        <p class="font-body text-[#00373c]/80 leading-relaxed">Im Newsletter bekommst du gelegentlich Impulse, wie KI in deinem Bereich messbar wirkt. Jederzeit abbestellbar.</p>
+      </div>
+      <a href="../newsletter-anmeldung.html?q=website" class="self-start md:self-auto flex-shrink-0 border-2 border-[#00373c] text-[#00373c] font-headline font-bold rounded-full px-8 py-4 text-base hover:bg-[#00373c] hover:text-white transition-colors">
+        Zum Newsletter
+      </a>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="bg-[#00373c] border-t border-[#00ffa1]">
+    <div class="max-w-6xl mx-auto px-6 py-4 flex flex-col md:flex-row md:items-center md:justify-between gap-2">
+      <div class="font-body text-white text-sm">&copy; 2026 Releasing Rocks. Alle Rechte vorbehalten.</div>
+      <div class="flex gap-6">
+        <a href="../newsletter-anmeldung.html" class="font-body text-white text-sm hover:text-[#00ffa1] transition-colors">Newsletter</a>
+        <a href="../impressum.html" class="font-body text-white text-sm hover:text-[#00ffa1] transition-colors">Impressum</a>
+        <a href="../datenschutz.html" class="font-body text-white text-sm hover:text-[#00ffa1] transition-colors">Datenschutz</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const burger = document.getElementById('burger');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const burgerIcon = document.getElementById('burger-icon');
+    const BURGER_D = 'M4 6h16M4 12h16M4 18h16';
+    const CLOSE_D  = 'M6 18L18 6M6 6l12 12';
+    function openMenu() { mobileMenu.classList.remove('hidden'); burgerIcon.setAttribute('d', CLOSE_D); burger.setAttribute('aria-label', 'Menü schließen'); }
+    function closeMenu() { mobileMenu.classList.add('hidden'); burgerIcon.setAttribute('d', BURGER_D); burger.setAttribute('aria-label', 'Menü öffnen'); }
+    burger.addEventListener('click', () => { mobileMenu.classList.contains('hidden') ? openMenu() : closeMenu(); });
+    mobileMenu.querySelectorAll('a').forEach(link => link.addEventListener('click', closeMenu));
+    window.addEventListener('scroll', () => { if (!mobileMenu.classList.contains('hidden')) closeMenu(); }, { passive: true });
+  </script>
+</body>
+</html>
